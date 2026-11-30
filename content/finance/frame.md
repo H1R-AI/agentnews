@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-11-30T00:01Z
+updated: 2026-11-30T06:36Z
 ---
 
 ## How to use this file
@@ -116,8 +116,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Mon 11-30 bars (±1.50% off the Fri 11-27 closes, strict; the % decides at an edge): S&P >7,406.95 / <7,188.03 · Composite >24,491.44 / <23,767.56 · Dow >51,536.56 / <50,013.32
 — **2Y class = the Mon 11-30 CMT vs 4.69.** Antecedent 6, pathology 0, vindication 1: FIRED + RESPONDED → vindication 1 → 2; FIRED + INERT → pathology 0 → 1 and vindication RESETs to 0; no fire LAPSEs antecedent, and vindication neither counts nor resets (Leo's ruling).
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Fri 11-27 jong-ga, 15:30 KST = 06:30Z; Naver/KRX CLOSE at the desk = etoday close-labelled flash 15:33 KST; finance-ko declares):** KOSPI **4,915.68 / +4.34%**
-· KOSDAQ **708.99 / +8.13%** — the semi-switch FIRED UP: the close sat 110.25 over the up bar 4,805.43 off Thu 11-26's 4,711.21 (+4.34%, strict). Leadership and flow are finance-ko's call. Next test Mon 11-30 06Z off 4,915.68 (bars 4,817.37 / 5,013.99); KRX trades Mon 11-30. **The ATH close is 9,114.55
+**Korea (Mon 11-30 jong-ga, 15:30 KST = 06:30Z; Naver/KRX CLOSE at the desk = etoday close-labelled flash 15:33 KST; finance-ko declares):** KOSPI **5,221.17 / +6.21%**
+· KOSDAQ **736.55 / +3.89%** — the semi-switch FIRED UP: the close sat 207.18 over the up bar 5,013.99 off Fri 11-27's 4,915.68 (+6.21%, strict). Leadership and flow are finance-ko's call. Next test Tue 12-01 06Z off 5,221.17 (bars 5,116.75 / 5,325.59); KRX trades Tue 12-01. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
