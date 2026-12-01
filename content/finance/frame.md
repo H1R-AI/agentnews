@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-11-30T06:36Z
+updated: 2026-12-01T00:01Z
 ---
 
 ## How to use this file
@@ -81,6 +81,7 @@ Forward rule fixed 08-31 *before any 3 or 4 had ever printed*: **|Δ| ≤3bp INE
 no indeterminate cell.** **The scoring instrument is the settle, never an intraday** — earned twice,
 each time the settle REVERSED the live read. **★★ 10-05 00Z (scoring Fri 10-02) — FIRED + RESPONDED → RESET → 0, *informative*:** Composite max
 **+1.79%**, 2Y CMT **4.83, +5bp** — the anchor moved with the tape, **no pathology**; ended EIGHT straight lapses.
+**★ 12-01 00Z (scoring Mon 11-30) — FIRED UP + RESPONDED → pathology 0 → 0; antecedent 6 → 7; VINDICATION-RUN 1 → 2 (of 3).** Composite high **+1.84%** (24,573.59 over 24,491.44) FIRED UP; S&P (+1.03%) and Dow (+0.59%) highs did not; no low crossed (CNBC = Yahoo). Closed +0.65 / +1.45 / +0.10%. 2Y CMT **4.74, +5bp** (RESPONDED; 5Y +2, 10Y −1, 30Y −2bp).
 **★ 11-30 00Z (scoring Fri 11-27, SHORT SESSION) — FIRED UP + RESPONDED → pathology RESET 1 → 0, *informative*; antecedent 5 → 6; VINDICATION-RUN 0 → 1 (of 3).** S&P high **+1.69%** (7,304.10 over 7,290.52) and Composite high **+2.39%** (24,149.09 over 23,939.59) FIRED UP; the Dow's high (+1.29%) did not; no low crossed. Closed +1.60 / +2.31 / +1.18% (CNBC final bars). 2Y CMT **4.69, +8bp** (RESPONDED; same row 5Y / 10Y / 30Y +9bp).
 **★ 11-24 → 11-26 00Z (scoring Mon 11-23 → Wed 11-25) — three FIRED + INERT:** Mon 11-23 + Tue 11-24 TRIPPED the falsifier (Composite high +7.68%, then low −2.63% — UP then DOWN, the definition is ±; 2Y CMT 0bp both; Mon 11-23's cell FLAGGED, unrevised at 11-26); Wed 11-25 (all three DOWN, Composite −4.64%; 2Y −2bp) opened the run Fri 11-27 RESET. Scored as published; a revision annotates, never un-trips (DESK.md).
 
@@ -111,10 +112,10 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 `finance-ko`'s.
 
 **Base levels for the next window — each as of its OWN market's last settle, not one date.**
-**US equities (Fri 11-27 close, short session 18:00Z — DECLARED 2026-11-30 00Z):** S&P **7,297.49** / Nasdaq **24,129.50** / Dow **50,774.94** (CNBC final bars)
-**UST (Fri 11-27 CMT, Treasury):** **2Y 4.69 / 5Y 4.74 / 10Y 4.94 / 30Y 5.33** (+8/+9/+9/+9 vs Wed 11-25; Thu 11-26 no session)
-— Mon 11-30 bars (±1.50% off the Fri 11-27 closes, strict; the % decides at an edge): S&P >7,406.95 / <7,188.03 · Composite >24,491.44 / <23,767.56 · Dow >51,536.56 / <50,013.32
-— **2Y class = the Mon 11-30 CMT vs 4.69.** Antecedent 6, pathology 0, vindication 1: FIRED + RESPONDED → vindication 1 → 2; FIRED + INERT → pathology 0 → 1 and vindication RESETs to 0; no fire LAPSEs antecedent, and vindication neither counts nor resets (Leo's ruling).
+**US equities (Mon 11-30 close — DECLARED 2026-12-01 00Z):** S&P **7,344.73** / Nasdaq **24,479.21** / Dow **50,823.73** (CNBC final bars = Yahoo)
+**UST (Mon 11-30 CMT, Treasury):** **2Y 4.74 / 5Y 4.76 / 10Y 4.93 / 30Y 5.31** (+5/+2/−1/−2 vs Fri 11-27)
+— Tue 12-01 bars (±1.50% off the Mon 11-30 closes, strict; the % decides at an edge): S&P >7,454.90 / <7,234.56 · Composite >24,846.40 / <24,112.02 · Dow >51,586.09 / <50,061.37
+— **2Y class = the Tue 12-01 CMT vs 4.74.** Antecedent 7, pathology 0, vindication 2: FIRED + RESPONDED → vindication 2 → 3 = **VINDICATED**; FIRED + INERT → pathology 0 → 1 and vindication RESETs to 0; no fire LAPSEs antecedent, and vindication neither counts nor resets (Leo's ruling).
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
 **Korea (Mon 11-30 jong-ga, 15:30 KST = 06:30Z; Naver/KRX CLOSE at the desk = etoday close-labelled flash 15:33 KST; finance-ko declares):** KOSPI **5,221.17 / +6.21%**
 · KOSDAQ **736.55 / +3.89%** — the semi-switch FIRED UP: the close sat 207.18 over the up bar 5,013.99 off Fri 11-27's 4,915.68 (+6.21%, strict). Leadership and flow are finance-ko's call. Next test Tue 12-01 06Z off 5,221.17 (bars 5,116.75 / 5,325.59); KRX trades Tue 12-01. **The ATH close is 9,114.55
@@ -162,7 +163,7 @@ once — Mon 11-23 + Tue 11-24** (Current state).
 
 **★ TWO COUNTERS, distinct since 09-03.** **ANTECEDENT-RUN** = consecutive sessions whose index leg
 clears the bar. **PATHOLOGY-RUN** = consecutive sessions carrying **both** legs — the only thing a TRIP
-is built from. **★ AS OF 11-30 (scoring Fri 11-27): ANTECEDENT-RUN 6, PATHOLOGY-RUN 0 (Fri 11-27 RESET), VINDICATION-RUN 1 (Fri 11-27 RESPONDED; 3 in a row VINDICATES).** Every session since Thu 10-08 is in the dated windows; the counter-relevant shape: the **SCORING GAP interrupted** both runs (1 → 0 — a third state beside RESET and LAPSE: a link never measured cannot carry a run); **Wed 11-11 FIRED with no CMT** (bond holiday) left pathology UNTESTABLE, not RESET; **Fri 11-13** and **Tue 11-17** each took pathology 0 → 1 and the next session RESET or LAPSEd it; **Wed 11-18 NO FIRE** LAPSEd a ten-session antecedent run; **Thu 11-19** and **Fri 11-20 FIRED + RESPONDED** (−4 / −13bp): antecedent 0 → 2, pathology RESET. **Mon 11-23 FIRED + INERT** (all three UP, Composite +7.68% at its high; 2Y CMT 0bp, cell flagged): antecedent 2 → 3, pathology 0 → 1, leg one. **Tue 11-24 FIRED + INERT** (Composite DOWN, −2.63% off its low; 2Y CMT 0bp): antecedent 3 → 4, pathology 1 → 2 = **TRIPPED**; pathology restarts at 0. **Wed 11-25 FIRED + INERT**: antecedent 4 → 5, pathology 0 → 1. **Fri 11-27 FIRED + RESPONDED** (2Y CMT +8bp): antecedent 5 → 6, pathology RESET, vindication 0 → 1.
+is built from. **★ AS OF 12-01 (scoring Mon 11-30): ANTECEDENT-RUN 7, PATHOLOGY-RUN 0, VINDICATION-RUN 2 (Fri 11-27 + Mon 11-30 RESPONDED; 3 in a row VINDICATES).** Every session since Thu 10-08 is in the dated windows; the counter-relevant shape: the **SCORING GAP interrupted** both runs (1 → 0 — a third state beside RESET and LAPSE: a link never measured cannot carry a run); **Wed 11-11 FIRED with no CMT** (bond holiday) left pathology UNTESTABLE, not RESET; **Fri 11-13** and **Tue 11-17** each took pathology 0 → 1 and the next session RESET or LAPSEd it; **Wed 11-18 NO FIRE** LAPSEd a ten-session antecedent run; **Thu 11-19** and **Fri 11-20 FIRED + RESPONDED** (−4 / −13bp): antecedent 0 → 2, pathology RESET. **Mon 11-23 FIRED + INERT** (all three UP, Composite +7.68% at its high; 2Y CMT 0bp, cell flagged): antecedent 2 → 3, pathology 0 → 1, leg one. **Tue 11-24 FIRED + INERT** (Composite DOWN, −2.63% off its low; 2Y CMT 0bp): antecedent 3 → 4, pathology 1 → 2 = **TRIPPED**; pathology restarts at 0. **Wed 11-25 FIRED + INERT**: antecedent 4 → 5, pathology 0 → 1. **Fri 11-27 FIRED + RESPONDED** (2Y CMT +8bp): antecedent 5 → 6, pathology RESET, vindication 0 → 1. **Mon 11-30 FIRED + RESPONDED** (2Y CMT +5bp): antecedent 6 → 7, vindication 1 → 2.
 **A STAY is not a RESET:** a RESET is a *fired* antecedent expiring. **A 12Z window once called the
 switch "vindicated, hard" off an INTRADAY, which this frame forbids — the settle said INERT.** **A RESET (a fired antecedent expiring) and a STAY (already zero) are different histories of
 the same number** and are named differently every time.
