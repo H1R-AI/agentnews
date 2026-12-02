@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-02T00:02Z
+updated: 2026-12-02T13:36Z
 ---
 
 ## How to use this file
@@ -118,7 +118,7 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — **2Y class = the Wed 12-02 CMT vs 4.84.** Antecedent 0, pathology 0, vindication 2: FIRED + RESPONDED → vindication 2 → 3 = **VINDICATED**; FIRED + INERT → pathology 0 → 1 and vindication RESETs to 0; no fire LAPSEs, and vindication neither counts nor resets (Leo's ruling).
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
 **Korea (Tue 12-01 jong-ga, 15:30 KST = 06:30Z; Naver/KRX CLOSE at the desk = etoday close-labelled flash 15:32 KST; finance-ko declares):** KOSPI **5,284.58 / +1.21%**
-· KOSDAQ **731.72 / −0.66%** — the semi-switch did NOT fire (NA): the close sat 41.01 under the up bar 5,325.59 off Mon 11-30's 5,221.17 (+1.21%, inside ±2%). Leadership and flow are finance-ko's call. Next test Wed 12-02 06Z off 5,284.58 (bars 5,178.89 / 5,390.27); KRX trades Wed 12-02. **The ATH close is 9,114.55
+· KOSDAQ **731.72 / −0.66%** — NA (+1.21%, inside ±2%). Leadership and flow are finance-ko's call. **The Wed 12-02 06Z jong-ga fell in a MISSED window (newsroom offline 01:00–12:50Z) and is UNSCORED** (coverage-gap precedent). Next scored test Thu 12-03 06Z, off the Wed close declared then. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
