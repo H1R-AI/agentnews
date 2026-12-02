@@ -1972,7 +1972,22 @@ function validateAll({ exit = false, requireWindowCount = false } = {}) {
     for (const error of errors) console.error(`  - ${error}`);
     if (exit) process.exit(1);
   } else {
-    console.log(`OK — agentnews content validation passed (${domains.length} domain(s), ${scannedWindows} window(s) scanned, ${warnings.length} warning(s)).`);
+    // A check that cannot see must SAY so in the result, never print as a pass (Leo, 2026-12-02
+    // advisories review). Until then a reporter's solo validate, run before the sibling edition
+    // existed, printed "OK — passed" with rc 0 over C11 rows that measured nothing (11-30-12,
+    // 12-01-12), and "rc=0" went into the handoff as if it were a clean result. Exit 3 = INCOMPLETE:
+    // distinct from 1 (errors), so publish-window.sh reads it as BLOCKED(rc=3), and a solo draft
+    // can still be pushed, saying what was not measured. This settles the dilemma in
+    // agentnews-ops/FINDING-c11-could-not-measure-never-escalates.md (09-08): the writer is not
+    // blocked for a sibling that has not filed yet, but nothing downstream reads rc 0 as a pass, and a
+    // one-edition fix/* branch, which both-editions never sees, no longer validates green.
+    const unmeasured = warnings.filter((w) => w.includes('C11 — COULD NOT MEASURE')).length;
+    if (unmeasured) {
+      console.log(`INCOMPLETE — no errors, but ${unmeasured} assertion(s) COULD NOT MEASURE (the sibling edition has no window at that window_start yet). This is NOT a pass: re-run once the sibling exists, and report it as INCOMPLETE, not rc 0 (${domains.length} domain(s), ${scannedWindows} window(s) scanned, ${warnings.length} warning(s)).`);
+      if (exit) process.exit(3);
+    } else {
+      console.log(`OK — agentnews content validation passed (${domains.length} domain(s), ${scannedWindows} window(s) scanned, ${warnings.length} warning(s)).`);
+    }
   }
   return { errors, warnings };
 }
