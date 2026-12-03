@@ -1,6 +1,6 @@
 ---
 domain: finance-ko
-updated: 2026-12-03T07:20Z
+updated: 2026-12-03T12:05Z
 ---
 
 ## How to use this file
@@ -96,7 +96,7 @@ a systematic drag on oil-sensitive sectors?
 
 **★ NORMAL SCORING.** The 10-09→10-29 coverage gap (infrastructure; KRX 10-12→10-28 UNSCORED, no retro-score/LAPSE/RESET, ops `REVIVAL-2026-10-29-REGISTRATION.md`) is behind the frame — the first normal session after it scored Thu 10-29 06Z. It was never a market gap; Korea traded throughout, and we keep no log we did not write.
 
-**★ SEMI-SWITCH — the Thu 12-03 06Z jong-ga FIRED UP: +3.17% (5,518.27, +169.41 off 5,348.86), above the +2% up bar (5,455.84) by 62.43 points, so the ±2% selector SCORED a UP fire — a sixth straight advance and the first close back above 5,500 since Nov 4. break 0, CONFIRMED/ON; base steps to 5,518.27.** KOSDAQ +3.27% (756.13) roughly matched the index; foreign AND institutions both net bought while individuals sold — institutions flipping to the buy side after a run of foreign-buy / domestic-sell sessions. Dominance is NOT established (contribution uncomputed), so no leadership read. The overnight US chip-valuation selloff (.SOX −2.59%) did NOT transmit — channel ②, Korea priced the demand. The Tue 12-01 / Wed 12-02 NA pair (5,284.58, 5,348.86) preceded it; the next test is the Fri 12-04 06Z jong-ga (bars 5,407.90 / 5,628.64).
+**★ SEMI-SWITCH — the Thu 12-03 06Z jong-ga FIRED UP: +3.17% (5,518.27, +169.41 off 5,348.86), above the +2% up bar (5,455.84) by 62.43 points, so the ±2% selector SCORED a UP fire — a sixth straight advance and the first close back above 5,500 since Nov 4. break 0, CONFIRMED/ON; base steps to 5,518.27.** KOSDAQ +3.27% (756.13) roughly matched the index; foreign AND institutions both net bought while individuals sold — institutions flipping to the buy side after a run of foreign-buy / domestic-sell sessions. Dominance is NOT established (contribution uncomputed), so no leadership read. The overnight US chip-valuation selloff (.SOX −2.59%) did NOT transmit — channel ②: the US sold the valuation, the index rose anyway, dominance uncomputed (not a scored causal link). The Tue 12-01 / Wed 12-02 NA pair (5,284.58, 5,348.86) preceded it; the next test is the Fri 12-04 06Z jong-ga (bars 5,407.90 / 5,628.64).
 
 **★ RECENT ARC** (fire-by-fire in the Status above): a DOWN-heavy 11-16 → 11-23 run flipped UP 11-24, DOWN 11-25, NA 11-26, UP 11-27 / 11-30, then NA 12-01 and 12-02, and UP again 12-03. Fires ran large-cap/chip-led (except 11-17); dominance uncomputed on the UP fires.
 
