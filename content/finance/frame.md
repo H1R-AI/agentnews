@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-04T00:12Z
+updated: 2026-12-04T00:06Z
 ---
 
 ## How to use this file
