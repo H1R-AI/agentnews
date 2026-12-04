@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-04T00:06Z
+updated: 2026-12-04T07:18Z
 ---
 
 ## How to use this file
@@ -117,8 +117,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Fri 12-04 bars (±1.50% off the Thu 12-03 closes, strict; the % decides at an edge): S&P >7,517.07 / <7,294.89 · Composite >25,144.62 / <24,401.42 · Dow >51,924.22 / <50,389.52
 — **2Y class = the Fri 12-04 CMT vs 4.86.** Antecedent 0, pathology 0, vindication 2: FIRED + RESPONDED → vindication 2 → 3 = **VINDICATED**; FIRED + INERT → pathology 0 → 1 and vindication RESETs to 0; no fire LAPSEs, and vindication neither counts nor resets (Leo's ruling).
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Thu 12-03 jong-ga, 15:30 KST = 06:30Z; Naver/KRX CLOSE at the desk = Yahoo ^KS11, regularMarketTime 06:30:40Z; finance-ko declares):** KOSPI **5,518.27 / +3.17%**
-· KOSDAQ **756.13 / +3.27%** — **FIRED UP**: +3.17% off 5,348.86, above the +2% up bar 5,455.84; close-based. Leadership and flow are finance-ko's call. Next test Fri 12-04 06Z: bars **5,407.90 / 5,628.64**. **The ATH close is 9,114.55
+**Korea (Fri 12-04 jong-ga, 15:30 KST = 06:30Z; Naver/KRX CLOSE at the desk = Yahoo ^KS11, regularMarketTime 06:30:50Z; finance-ko declares):** KOSPI **5,241.55 / −5.01%**
+· KOSDAQ **711.39 / −5.92%** — **FIRED DOWN**: −5.01% off 5,518.27, below the −2% down bar 5,407.90; close-based. Leadership and flow are finance-ko's call. Next test Mon 12-07 06Z: bars **5,136.72 / 5,346.38**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
