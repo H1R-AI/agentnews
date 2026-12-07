@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-07T00:02Z
+updated: 2026-12-07T00:07Z
 ---
 
 ## How to use this file
@@ -81,7 +81,7 @@ Forward rule fixed 08-31 *before any 3 or 4 had ever printed*: **|Δ| ≤3bp INE
 no indeterminate cell.** **The scoring instrument is the settle, never an intraday** — earned twice,
 each time the settle REVERSED the live read. **★★ 10-05 00Z (scoring Fri 10-02) — FIRED + RESPONDED → RESET → 0, *informative*:** Composite max
 **+1.79%**, 2Y CMT **4.83, +5bp** — the anchor moved with the tape, **no pathology**; ended EIGHT straight lapses.
-**★ 12-07 00Z (scoring Fri 12-04) — FIRED DOWN + RESPONDED → VINDICATION-RUN 2 → 3 = VINDICATED; antecedent 0 → 1; pathology 0.** Composite close **−2.37%** (low −2.87%) past its 24,401.42 bar; S&P low −1.85% past, close −1.47% inside; Dow inside (CNBC = Yahoo). 2Y CMT **4.79, −7bp** (payrolls day). **12-04, 12-03, 12-02 00Z** (Thu, Wed, Tue) LAPSEd.
+**★ 12-07 00Z (scoring Fri 12-04) — FIRED DOWN + RESPONDED → VINDICATION-RUN 2 → 3 = VINDICATED; antecedent 0 → 1; pathology 0.** Composite close **−2.37%** (low −2.87%) past its 24,401.42 bar; S&P low −1.85% past, close −1.47% inside; Dow inside (CNBC = Yahoo). 2Y CMT **4.79, −7bp**. Payrolls day: scored, as the 09-04 payrolls Friday was; the only free pass is a policy change (09-16), and no caveat was registered before this settle. **12-04, 12-03, 12-02 00Z** (Thu, Wed, Tue) LAPSEd.
 **★ 12-01 00Z (Mon 11-30) and 11-30 00Z (Fri 11-27, short session) — both FIRED UP + RESPONDED** (Composite highs +1.84% / +2.39%; 2Y CMT +5 / +8bp): vindication 0 → 1 → 2; detail in the dated windows.
 **★ 11-24 → 11-26 00Z (scoring Mon 11-23 → Wed 11-25) — three FIRED + INERT:** Mon 11-23 + Tue 11-24 TRIPPED the falsifier (Composite high +7.68%, then low −2.63% — UP then DOWN, the definition is ±; 2Y CMT 0bp both; Mon 11-23's cell FLAGGED, unrevised at 11-26); Wed 11-25 (all three DOWN, Composite −4.64%; 2Y −2bp) opened the run Fri 11-27 RESET. Scored as published; a revision annotates, never un-trips (DESK.md).
 
