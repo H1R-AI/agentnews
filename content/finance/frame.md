@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-07T00:07Z
+updated: 2026-12-07T06:51Z
 ---
 
 ## How to use this file
@@ -70,8 +70,6 @@ DESCRIPTOR, and a SUPERLATIVE is never re-derived — both hide because they do 
 **⏸ SCORING GAP — no coverage 10-09 18Z → 10-29 00Z** (infrastructure). Sessions Fri 10-09 → Tue 10-27 are **UNSCORED** (not LAPSE, not RESET; no retro-scoring — ops `REVIVAL-2026-10-29-REGISTRATION.md`). **Regime statuses in this file were last assessed 10-08/10-09** unless a later date is written beside them.
 
 **Rates — ★ THE ANCHOR IS LIVE: RESPONDED three settles running** (09-16 +7, 09-17 −7, 09-18 +9bp).
-**★ THE FED HIKED 09-16 — +25bp to 3.75%–4.00%**, statement approved **12–0**, hawkish; the hike
-printed **2Y 4.74** — the level the front retraced fully, then **ROUND-TRIPPED back above** on 09-18.
 Newest DECLARED settle is in **Base levels**.
 **★ 09-17:** index FIRED, anchor FREE, **RESPONDED −7bp** → no pathology. 09-16 was a **free pass**
 (the Fed hiked; a 2Y moves on policy **by construction**).
@@ -81,7 +79,7 @@ Forward rule fixed 08-31 *before any 3 or 4 had ever printed*: **|Δ| ≤3bp INE
 no indeterminate cell.** **The scoring instrument is the settle, never an intraday** — earned twice,
 each time the settle REVERSED the live read. **★★ 10-05 00Z (scoring Fri 10-02) — FIRED + RESPONDED → RESET → 0, *informative*:** Composite max
 **+1.79%**, 2Y CMT **4.83, +5bp** — the anchor moved with the tape, **no pathology**; ended EIGHT straight lapses.
-**★ 12-07 00Z (scoring Fri 12-04) — FIRED DOWN + RESPONDED → VINDICATION-RUN 2 → 3 = VINDICATED; antecedent 0 → 1; pathology 0.** Composite close **−2.37%** (low −2.87%) past its 24,401.42 bar; S&P low −1.85% past, close −1.47% inside; Dow inside (CNBC = Yahoo). 2Y CMT **4.79, −7bp**. Payrolls day: scored, as the 09-04 payrolls Friday was; the only free pass is a policy change (09-16), and no caveat was registered before this settle. **12-04, 12-03, 12-02 00Z** (Thu, Wed, Tue) LAPSEd.
+**★ 12-07 00Z (scoring Fri 12-04) — FIRED DOWN + RESPONDED → VINDICATION-RUN 2 → 3 = VINDICATED; antecedent 0 → 1; pathology 0.** Composite close **−2.37%** (low −2.87%) past its 24,401.42 bar; S&P low −1.85% past, close −1.47% inside; Dow inside (CNBC = Yahoo). 2Y CMT **4.79, −7bp**. **Scheduled-release day (payrolls)**: note added 12-07 under the DESK.md rule of that date, not a re-score (nothing was registered before this settle). **12-04, 12-03, 12-02 00Z** (Thu, Wed, Tue) LAPSEd.
 **★ 12-01 00Z (Mon 11-30) and 11-30 00Z (Fri 11-27, short session) — both FIRED UP + RESPONDED** (Composite highs +1.84% / +2.39%; 2Y CMT +5 / +8bp): vindication 0 → 1 → 2; detail in the dated windows.
 **★ 11-24 → 11-26 00Z (scoring Mon 11-23 → Wed 11-25) — three FIRED + INERT:** Mon 11-23 + Tue 11-24 TRIPPED the falsifier (Composite high +7.68%, then low −2.63% — UP then DOWN, the definition is ±; 2Y CMT 0bp both; Mon 11-23's cell FLAGGED, unrevised at 11-26); Wed 11-25 (all three DOWN, Composite −4.64%; 2Y −2bp) opened the run Fri 11-27 RESET. Scored as published; a revision annotates, never un-trips (DESK.md).
 
@@ -114,11 +112,11 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 **Base levels for the next window — each as of its OWN market's last settle, not one date.**
 **US equities (Fri 12-04 close — DECLARED 2026-12-07 00Z):** S&P **7,297.07** / Nasdaq **24,186.78** / Dow **50,760.79** (CNBC final bars = Yahoo)
 **UST (Fri 12-04 CMT, Treasury):** **2Y 4.79 / 5Y 4.85 / 10Y 5.01 / 30Y 5.37** (−7/−7/−7/−5 vs Thu 12-03)
-— Mon 12-07 bars (±1.50% off the Fri 12-04 closes, strict; the % decides at an edge): S&P >7,406.53 / <7,187.61 · Composite >24,549.58 / <23,823.98 · Dow >51,522.20 / <49,999.38
+— Mon 12-07 bars (±1.50% off the Fri 12-04 closes, strict; the % decides at an edge; cash regular session only, DESK.md `8dfa254`): S&P >7,406.53 / <7,187.61 · Composite >24,549.58 / <23,823.98 · Dow >51,522.20 / <49,999.38
 — **2Y class = the Mon 12-07 CMT vs 4.79.** Antecedent 1, pathology 0: FIRED + INERT → pathology 0 → 1 (a second in a row TRIPS, back to CHALLENGED); FIRED + RESPONDED → pathology stays 0; no fire LAPSEs.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Fri 12-04 jong-ga, 15:30 KST = 06:30Z; Naver/KRX CLOSE at the desk = Yahoo ^KS11, regularMarketTime 06:30:50Z; finance-ko declares):** KOSPI **5,241.55 / −5.01%**
-· KOSDAQ **711.39 / −5.92%** — **FIRED DOWN**: −5.01% off 5,518.27, below the −2% down bar 5,407.90; close-based. Leadership and flow are finance-ko's call. Next test Mon 12-07 06Z: bars **5,136.72 / 5,346.38**. **The ATH close is 9,114.55
+**Korea (Mon 12-07 jong-ga, 15:30 KST = 06:30Z; Naver/KRX CLOSE at the desk = Yahoo ^KS11, regularMarketTime 06:30:40Z; finance-ko declares):** KOSPI **5,223.94 / −0.34%**
+· KOSDAQ **707.27 / −0.58%** — **NO FIRE**: inside 5,136.72 / 5,346.38 off 5,241.55; close-based (the intraday low 5,128.12 does not count). Leadership and flow are finance-ko's call. Next test Tue 12-08 06Z: bars **5,119.46 / 5,328.42**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
@@ -196,7 +194,8 @@ The 2Y leg scores on the **CMT settle** (1bp quantisation), never on an intraday
 ## Next gates
 
 1. **Jackson Hole — PASSED 08-28, resolved nothing.** Numbering only.
-2. **Sept 15-16 FOMC** — the durability catalyst.
+2. **Scheduled-release days (DESK.md, 12-07):** FOMC Wed 12-09 (scored Thu 12-10 00Z), CPI Thu 12-10
+   (scored Fri 12-11 00Z). A RESPONDED is annotated, never re-scored; listed each Monday.
 3. **The 4.19 attractor — CLOSED (dead), 09-01.** Surviving finding: the gate was **TOO COARSE** —
    "no direction" is returned by a random walk *and* by mean reversion, opposite worlds.
 
