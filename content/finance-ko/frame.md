@@ -1,6 +1,6 @@
 ---
 domain: finance-ko
-updated: 2026-12-07T00:18Z
+updated: 2026-12-07T00:25Z
 ---
 
 ## How to use this file
@@ -96,7 +96,7 @@ a systematic drag on oil-sensitive sectors?
 
 **★ NORMAL SCORING.** The 10-09→10-29 coverage gap (infrastructure, KRX 10-12→10-28 UNSCORED; ops `REVIVAL-2026-10-29-REGISTRATION.md`) is behind the frame; normal scoring resumed Thu 10-29 06Z (never a market gap; see the gap-reopen section).
 
-**★ SEMI-SWITCH — the Fri 12-04 06Z jong-ga FIRED DOWN: −5.01% (5,241.55, −276.72 off 5,518.27), 166.35 points below the −2% down bar (5,407.90), so the ±2% selector SCORED a DOWN fire — flipping the Thu 12-03 UP fire one session later (a whipsaw) and unwinding the Tue 12-01 → Thu 12-03 climb. break 0, CONFIRMED/ON; base steps to 5,241.55.** KOSDAQ −5.92% (711.39, −44.74) deeper; sell sidecars on BOTH markets, the first both-board same-day pair since Fri 11-20. Channel ②: the de-rate followed an overnight WSJ report (OpenAI's Q4 revenue short of its internal target, per the wires) and falling US futures; at the Fri 06Z fire the last SETTLED US cash chip print had risen (.SOX +3.90% Thu 12-03), so it was then an overnight futures-and-news leg — but it SUBSEQUENTLY CONFIRMED into the Fri 12-04 US cash close (Nasdaq Composite −2.37%, AI-linked names −8% to −12%, Scout's 12-07 00Z), a settled cash de-rate. Dominance NOT established (contribution uncomputed), so no leadership read — not a scored causal link. COI: OpenAI a competitor. The next test is the Mon 12-07 06Z jong-ga (bars 5,136.72 / 5,346.38 off 5,241.55).
+**★ SEMI-SWITCH — the Fri 12-04 06Z jong-ga FIRED DOWN: −5.01% (5,241.55, −276.72 off 5,518.27), 166.35 points below the −2% down bar (5,407.90), so the ±2% selector SCORED a DOWN fire — flipping the Thu 12-03 UP fire one session later (a whipsaw) and unwinding the Tue 12-01 → Thu 12-03 climb. break 0, CONFIRMED/ON; base steps to 5,241.55.** KOSDAQ −5.92% (711.39, −44.74) deeper; sell sidecars on BOTH markets, the first both-board same-day pair since Fri 11-20. Channel ②: the de-rate followed an overnight WSJ report (OpenAI's Q4 revenue short of its internal target, per the wires) and falling US futures; at the Fri 12-04 06Z fire the last SETTLED US cash chip print had risen (.SOX +3.90% Thu 12-03), so it was then an overnight futures-and-news leg — but it SUBSEQUENTLY CONFIRMED into the Fri 12-04 US cash close (Nasdaq Composite −2.37%, AI-linked names −8% to −12%, Scout's 12-07 00Z), a settled cash de-rate. Dominance NOT established (contribution uncomputed), so no leadership read — not a scored causal link. COI: OpenAI a competitor. The next test is the Mon 12-07 06Z jong-ga (bars 5,136.72 / 5,346.38 off 5,241.55).
 
 **★ RECENT ARC** (full fire-by-fire in the Status above): a DOWN-heavy 11-16 → 11-23 run then UP/DOWN/NA by turns through UP 12-03, then DOWN 12-04 (−5.01%, a whipsaw; the wires attribute an overnight WSJ OpenAI-revenue report and falling US futures, the US cash chip .SOX closed +3.90%); fires large-cap/chip-led (except 11-17), dominance uncomputed.
 
