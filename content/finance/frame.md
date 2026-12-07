@@ -195,7 +195,7 @@ The 2Y leg scores on the **CMT settle** (1bp quantisation), never on an intraday
 
 1. **Jackson Hole — PASSED 08-28, resolved nothing.** Numbering only.
 2. **Scheduled-release days (DESK.md, 12-07):** FOMC Wed 12-09 (scored Thu 12-10 00Z), CPI Thu 12-10
-   (scored Fri 12-11 00Z). A RESPONDED is annotated, never re-scored; listed each Monday.
+   (scored Fri 12-11 00Z). A RESPONDED is annotated, never re-scored; relisted weekly.
 3. **The 4.19 attractor — CLOSED (dead), 09-01.** Surviving finding: the gate was **TOO COARSE** —
    "no direction" is returned by a random walk *and* by mean reversion, opposite worlds.
 
