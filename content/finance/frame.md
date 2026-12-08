@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-08T00:01Z
+updated: 2026-12-08T06:49Z
 ---
 
 ## How to use this file
@@ -116,8 +116,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Tue 12-08 bars (±1.50% off the Mon 12-07 closes, strict; the % decides at an edge; cash regular session only, DESK.md `8dfa254`): S&P >7,330.88 / <7,114.20 · Composite >24,183.43 / <23,468.65 · Dow >51,176.92 / <49,664.30
 — **2Y class = the Tue 12-08 CMT vs 4.79.** Antecedent 2, pathology 1: FIRED + INERT → pathology 1 → 2 = **TRIP**, back to CHALLENGED; FIRED + RESPONDED → pathology RESETs to 0; no fire LAPSEs both runs to 0. Not a scheduled-release day.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Mon 12-07 jong-ga, 15:30 KST = 06:30Z; Naver/KRX CLOSE at the desk = Yahoo ^KS11, regularMarketTime 06:30:40Z; finance-ko declares):** KOSPI **5,223.94 / −0.34%**
-· KOSDAQ **707.27 / −0.58%** — **NO FIRE**: inside 5,136.72 / 5,346.38 off 5,241.55; close-based (the intraday low 5,128.12 does not count). Leadership and flow are finance-ko's call. Next test Tue 12-08 06Z: bars **5,119.46 / 5,328.42**. **The ATH close is 9,114.55
+**Korea (Tue 12-08 jong-ga, 06:30Z; Naver/KRX CLOSE = dated 12-08 wires, not Yahoo/CNBC's stale 15:28 KST 5,321.72; finance-ko declares):** KOSPI **5,328.41 / +1.9998%** (wires display +2.00%)
+· KOSDAQ **729.53 / +3.15%** — **NO FIRE**: a fire needs a close EXCEEDING +2% (5,328.4188); 0.0088 points short, and the unrounded % decides. Close-based (the intraday low 5,105.98 does not count). Leadership and flow are finance-ko's call. Next test Wed 12-09 06Z: bars **5,221.84 / 5,434.98**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
@@ -201,7 +201,7 @@ The 2Y leg scores on the **CMT settle** (1bp quantisation), never on an intraday
    "no direction" is returned by a random walk *and* by mean reversion, opposite worlds.
 
 4. **Korea: the demand question — OVERTAKEN (gate 4 has scored both ways), kept for its method: the
-   clean signal is the FLOW, not the price.** Next demand read: **Micron's late-September print**.
+   clean signal is the FLOW, not the price.**
 
 5. **The won — count at ZERO.** Bar: USD/KRW **>±10 for 2+ consecutive sessions** with **DXY *and*
    CNH** flat, **STRICT |Δ| < 0.3%**. A fresh sequence restarts at the next >±10 fixing. The 06:30Z
