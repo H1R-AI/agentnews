@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-09T00:01Z
+updated: 2026-12-09T06:35Z
 ---
 
 ## How to use this file
@@ -73,7 +73,7 @@ DESCRIPTOR, and a SUPERLATIVE is never re-derived — both hide because they do 
 Newest DECLARED settle is in **Base levels**.
 **★ 09-17:** index FIRED, anchor FREE, **RESPONDED −7bp** → no pathology. 09-16 was a **free pass**
 (the Fed hiked; a 2Y moves on policy **by construction**).
-**09-18 — UNTESTABLE**, run already 0, **NOT a pass**; the witching confound **MOOT — a caveat that
+**09-18 — NO FIRE**, run already 0, **NOT a pass**; the witching confound **MOOT — a caveat that
 costs nothing is what a symmetric one looks like.**
 Forward rule fixed 08-31 *before any 3 or 4 had ever printed*: **|Δ| ≤3bp INERT, ≥4bp RESPONDED —
 no indeterminate cell.** **The scoring instrument is the settle, never an intraday** — earned twice,
@@ -144,16 +144,17 @@ while the 2Y is **INERT as the forward rule defines it (|Δ| ≤3bp; ≥4bp is R
 violent equity tape against an inert anchor.
 Score the **condition**, not the metric's letter, and only ever at a **settle**.
 
-**A score has FOUR states, not two:** trips / does-not-trip / **untestable this session** (the
-antecedent never fired) / **too coarse** (true in one sub-case, false in another — and a single test
-can never return it). A silent "not tripped" that was really "never tested" accrues as false evidence.
+**A score has FIVE states, not two:** trips / does-not-trip / **NO FIRE** (the antecedent never
+fired: a LAPSE, uninformative) / **UNTESTABLE** (it fired, but the 2Y leg cannot be read, e.g. 11-11)
+/ **too coarse** (true in one sub-case, false in another — and a single test can never return it).
+*Renamed 12-09: the 08-29 to 09-21 windows say "untestable" for NO FIRE.* A silent "not tripped" that was really "never tested" accrues as false evidence.
 
 **Two or more consecutive sessions are required**; the second need not be the same index but must
 clear the bar on its own.
 
 **★ THE "PATHOLOGY RISK IS LOW" CALL IS RETIRED** — 08-27 broke it (the configuration on both legs at
 once, first time this run). I carried that claim and the data broke it, so it is named rather than
-quietly dropped. **Four does-not-trips are not four confirmations, four untestables are not verdicts,
+quietly dropped. **Four does-not-trips are not four confirmations, four no-fires are not verdicts,
 and one fired antecedent is not a trip.** The test is **LIVE**: antecedents have fired repeatedly since 08-27 (latest Tue 11-24); **it has TRIPPED
 once — Mon 11-23 + Tue 11-24** (Current state).
 
@@ -162,7 +163,7 @@ once — Mon 11-23 + Tue 11-24** (Current state).
 **★ TWO COUNTERS, distinct since 09-03.** **ANTECEDENT-RUN** = consecutive sessions whose index leg
 clears the bar. **PATHOLOGY-RUN** = consecutive sessions carrying **both** legs — the only thing a TRIP
 is built from. **★ AS OF 12-09 (scoring Tue 12-08): ANTECEDENT-RUN 0, PATHOLOGY-RUN 0; VINDICATION-RUN closed at 3 = VINDICATED.** Every session since Thu 10-08 is in the dated windows; the counter-relevant shape: the **SCORING GAP interrupted** both runs (1 → 0 — a third state beside RESET and LAPSE: a link never measured cannot carry a run); 11-11 to 11-20 (an UNTESTABLE bond-holiday fire, two one-session pathology runs, a ten-session LAPSE) are in the dated windows. **Mon 11-23 FIRED + INERT** (all three UP, Composite +7.68% at its high; 2Y CMT 0bp, cell flagged): antecedent 2 → 3, pathology 0 → 1, leg one. **Tue 11-24 FIRED + INERT** (Composite DOWN, −2.63% off its low; 2Y CMT 0bp): antecedent 3 → 4, pathology 1 → 2 = **TRIPPED**; pathology restarts at 0. **Wed 11-25 FIRED + INERT**: antecedent 4 → 5, pathology 0 → 1. **Fri 11-27 FIRED + RESPONDED** (2Y CMT +8bp): antecedent 5 → 6, pathology RESET, vindication 0 → 1. **Mon 11-30 FIRED + RESPONDED** (2Y CMT +5bp): antecedent 6 → 7, vindication 1 → 2. **Tue 12-01 NO FIRE** (Composite high +1.48%): antecedent 7 → 0 LAPSE; Wed 12-02, Thu 12-03 stay 0. **Fri 12-04 FIRED + RESPONDED** (2Y CMT −7bp): antecedent 0 → 1, vindication 2 → 3 = VINDICATED. **Mon 12-07 FIRED + INERT** (Composite low −1.93%; 2Y CMT 0bp): antecedent 1 → 2, pathology 0 → 1. **Tue 12-08 NO FIRE** (Composite high +1.09%; 2Y +4bp): LAPSE, both → 0.
-**A STAY is not a RESET:** a RESET is a *fired* antecedent expiring. **A 12Z window once called the
+**A 12Z window once called the
 switch "vindicated, hard" off an INTRADAY, which this frame forbids — the settle said INERT.** **A RESET (a fired antecedent expiring) and a STAY (already zero) are different histories of
 the same number** and are named differently every time.
 
@@ -170,7 +171,7 @@ the same number** and are named differently every time.
 Composite / Dow**, and it must stay that set — sector/breadth indices would retroactively rescore the
 published run, so they are context only.
 Fri 08-28 made it live, not hypothetical: **SOX −3.47%** cleared the bar by double on a session scored
-UNTESTABLE. **"Exceeds" is STRICT — exactly 1.50% does NOT fire**, the tie-break that makes the
+NO FIRE. **"Exceeds" is STRICT — exactly 1.50% does NOT fire**, the tie-break that makes the
 positive finding harder.
 
 **★ THE BAND EDGE.** `~3-4bp` was a RANGE, not an edge, so the threshold was choosable *after* the
