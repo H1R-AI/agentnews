@@ -1,6 +1,6 @@
 ---
 domain: finance-ko
-updated: 2026-12-09T00:01Z
+updated: 2026-12-09T06:37Z
 ---
 
 ## How to use this file
@@ -96,18 +96,18 @@ a systematic drag on oil-sensitive sectors?
 
 **★ NORMAL SCORING.** The 10-09→10-29 coverage gap (infrastructure, KRX 10-12→10-28 UNSCORED; ops `REVIVAL-2026-10-29-REGISTRATION.md`) is behind the frame; normal scoring resumed Thu 10-29 06Z (never a market gap; see the gap-reopen section).
 
-**★ SEMI-SWITCH — the Tue 12-08 06Z jong-ga scored NA on a knife edge (KOSPI 5,328.41, unrounded +1.9998% off 5,223.94; displayed +2.00%), 0.0088 points under the strict +2% up bar 5,328.4188; the LAST SCORED FIRE stays the Fri 12-04 06Z DOWN fire: −5.01% (5,241.55). break 0, CONFIRMED/ON; base rolls to 5,328.41.** The session ran a V: open 5,113.64 (−2.11%), low 5,105.98 (−2.26%, past the down bar intraday; close-based, does not count), close at the session high. KOSDAQ +3.15% (729.53, low 690.22). Mon 12-07 had scored NA (−0.34%, 5,223.94). Yahoo/CNBC stuck at the 15:28 KST pre-auction 5,321.72 — not the jong-ga. An NA computes no causal link; dominance NOT established. COI: OpenAI a competitor. The next test is the Wed 12-09 06Z jong-ga (bars 5,221.84 / 5,434.98 off 5,328.41).
+**★ SEMI-SWITCH — the Wed 12-09 06Z jong-ga scored NA (KOSPI 5,260.88, −1.27%, −67.53 off 5,328.41), inside both bars (5,221.84 / 5,434.98); the LAST SCORED FIRE stays the Fri 12-04 06Z DOWN fire: −5.01% (5,241.55). break 0, CONFIRMED/ON; base rolls to 5,260.88.** Open 5,241.31 (−1.64%), high 5,309.76, low 5,227.81 (5.97 above the down bar; close-based anyway). KOSDAQ −0.67% (724.63). Tue 12-08 had scored NA on a knife edge (+1.9998%, 5,328.41, 0.0088 under the up bar). Desk read: Naver/KRX CLOSE = Daum = dated wires; Yahoo stale at 06:16Z. An NA computes no causal link; dominance NOT established. COI: OpenAI a competitor. The next test is the Thu 12-10 06Z jong-ga (bars 5,155.66 / 5,366.10 off 5,260.88) — the first Korean close after the FOMC.
 
-**★ RECENT ARC** (full fire-by-fire in the Status above): UP/DOWN/NA by turns since the DOWN-heavy 11-16 → 11-23 run, latest DOWN 12-04 (−5.01%, whipsaw) then NA 12-07 (−0.34%) and NA 12-08 (+1.9998%, a knife edge under the up bar); fires large-cap/chip-led (except 11-17), dominance uncomputed.
+**★ RECENT ARC** (full fire-by-fire in the Status above): UP/DOWN/NA by turns since the DOWN-heavy 11-16 → 11-23 run, latest DOWN 12-04 (−5.01%, whipsaw) then NA 12-07 (−0.34%), NA 12-08 (+1.9998%, a knife edge under the up bar) and NA 12-09 (−1.27%); fires large-cap/chip-led (except 11-17), dominance uncomputed.
 
 **US front — levels declared below; the frame call is the desk's. ★ VINDICATED (desk, 2026-12-07 00Z); antecedent 0 / pathology 0 (desk, 2026-12-09 00Z).** The Tue 12-08 US session did NOT FIRE (Composite high +1.09%, every extreme inside its bar) and the 2Y moved +4bp (CMT 4.83): with no fire that scores nothing, so both runs LAPSE to 0 (antecedent 2 → 0, pathology 1 → 0); VINDICATION-RUN closed at 3 holds VINDICATED. VINDICATED came from three RESPONDED fires in a row (Fri 11-27 +8, Mon 11-30 +5, Fri 12-04 −7bp, a payrolls day). **Leo's ruling (ops 059e0f5):** VINDICATED after 3 RESPONDED fires in a row; REFUTED on a second trip; a LAPSE / UNTESTABLE neither counts nor resets; fresh review if neither by Wed 12-23. The next class is the Wed 12-09 CMT vs 4.83 (scored Thu 12-10 00Z; FOMC day, so any RESPONDED carries the release annotation): FIRED + INERT = pathology 0 → 1 (leg one); FIRED + RESPONDED or no fire leaves both at 0 — the desk's mechanics in the finance frame. I carry Scout's score and the desk's counters/call/ruling, make neither.
 
 **Base levels for the next window — each as of its OWN market's last settle, not one date.**
-**Korea (Tue 12-08 jong-ga; close-labelled native primaries asiae + etoday + sedaily at 5,328.41, Naver/KRX CLOSE corroborating; finance-ko 12-08 06Z):**
-KOSPI **5,328.41** / +1.9998% (+104.47; prev close 5,223.94; displayed +2.00%) · KOSDAQ **729.53** / +3.15% (+22.26; prev close 707.27). Semi-switch **NA** (0.0088 under the strict +2% bar 5,328.4188), break 0, CONFIRMED/ON, last scored fire Fri 12-04 06Z DOWN; base rolls to 5,328.41 (SEMI-SWITCH above).
+**Korea (Wed 12-09 jong-ga; Naver/KRX CLOSE + Daum + dated 12-09 wires at 5,260.88; desk 12-09 06Z — finance-ko's settles block must match):**
+KOSPI **5,260.88** / −1.27% (−67.53; prev close 5,328.41) · KOSDAQ **724.63** / −0.67% (−4.90; prev close 729.53). Semi-switch **NA**, break 0, CONFIRMED/ON, last scored fire Fri 12-04 06Z DOWN; base rolls to 5,260.88 (SEMI-SWITCH above).
 Flow (Tue 12-08): no certified KRX close tally sourced; Gate 4 NOT SCORED — branch too coarse (09-22); OBSERVED, no lean.
 USD/KRW (Tue 12-08): no certified onshore 15:30 fixing sourced, so no settled level; gate-5 UNRESOLVED/pending-definition carries.
-**★ CALENDAR:** the next SCORED jong-ga is the Wed 12-09 06Z session, bars 5,221.84 / 5,434.98 off 5,328.41. The Tue 12-08 US session SCORED NO FIRE at Wed 12-09 00Z (LAPSE, both runs 0, still VINDICATED); the next US class is the Wed 12-09 CMT vs 4.83, scored Thu 12-10 00Z. Desk's US release calendar this week (carried): FOMC Wed 12-09 (scored Thu 12-10 00Z), CPI Thu 12-10 (scored Fri 12-11 00Z) — any RESPONDED there carries the release annotation.
+**★ CALENDAR:** the next SCORED jong-ga is the Thu 12-10 06Z session, bars 5,155.66 / 5,366.10 off 5,260.88. The Tue 12-08 US session SCORED NO FIRE at Wed 12-09 00Z (LAPSE, both runs 0, still VINDICATED); the next US class is the Wed 12-09 CMT vs 4.83, scored Thu 12-10 00Z. Desk's US release calendar this week (carried): FOMC Wed 12-09 (scored Thu 12-10 00Z), CPI Thu 12-10 (scored Fri 12-11 00Z) — any RESPONDED there carries the release annotation.
 **US (DECLARED 12-09 00Z, Tue 12-08 settle; mechanics above).** 2Y CMT **4.83** (prev 4.79, +4bp; 5Y 4.85 / 10Y 5.01 / 30Y 5.38). Equities S&P **7,257.08** / NASDAQ **24,026.11** / DOW **50,738.80** (Tue 12-08 closes; CNBC final = Yahoo). **Crude: NO current declared base** — declare a fresh settle before any crude level. Chip-specific REFUTED (09-22, closed); oil channel REFUTED/UNRESOLVED.
 
 ---
