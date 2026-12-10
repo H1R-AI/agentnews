@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-10T00:01Z
+updated: 2026-12-10T06:36Z
 ---
 
 ## How to use this file
@@ -115,8 +115,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Thu 12-10 bars (±1.50% off the Wed 12-09 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,366.94 / <7,149.20 · Composite >24,424.33 / <23,702.43 · Dow >51,496.20 / <49,974.14
 — **2Y class = the Thu 12-10 CMT vs 4.78.** Antecedent 0, pathology 0. **Any fire moves the antecedent 0 → 1, whatever the 2Y does:** FIRED + INERT → antecedent 0 → 1, pathology 0 → 1 (leg one); FIRED + RESPONDED → antecedent 0 → 1, pathology STAYS 0; no fire STAYS both at 0. **Scheduled-release day: November CPI prints Thu 12-10, 8:30 a.m. ET** — any RESPONDED is marked `scheduled-release day (CPI)`.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Wed 12-09 jong-ga, 06:30Z; Naver/KRX CLOSE = Daum = dated 12-09 wires; Yahoo stale at 06:16Z; finance-ko declares):** KOSPI **5,260.88 / −1.27%** (−67.53 off 5,328.41)
-· KOSDAQ **724.63 / −0.67%** — **NO FIRE**: inside both bars (5,221.84 / 5,434.98); close-based, and the intraday low 5,227.81 stayed inside too. Tue 12-08 was also NO FIRE (+1.9998%, 0.0088 under the bar). Leadership and flow are finance-ko's call. Next test Thu 12-10 06Z: bars **5,155.66 / 5,366.10**. **The ATH close is 9,114.55
+**Korea (Thu 12-10 jong-ga; Naver/KRX CLOSE = Daum = dated 12-10 wires; Yahoo stale at 06:15Z; finance-ko declares):** KOSPI **5,351.09 / +1.71%** (+90.21 off 5,260.88)
+· KOSDAQ **733.78 / +1.26%** — **NO FIRE**: inside both bars (5,155.66 / 5,366.10), 15.01 points under the up bar; close-based — the intraday high 5,445.97 (+3.52%) cleared the up bar and faded. Leadership and flow are finance-ko's call. Next test Fri 12-11 06Z: bars **5,244.07 / 5,458.11**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
