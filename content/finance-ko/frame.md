@@ -1,6 +1,6 @@
 ---
 domain: finance-ko
-updated: 2026-12-10T00:20Z
+updated: 2026-12-10T00:01Z
 ---
 
 ## How to use this file
