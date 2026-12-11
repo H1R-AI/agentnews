@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-11T00:03Z
+updated: 2026-12-11T06:36Z
 ---
 
 ## How to use this file
@@ -115,8 +115,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Fri 12-11 bars (±1.50% off the Thu 12-10 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,152.27 / <6,940.87 · Composite >23,684.36 / <22,984.32 · Dow >49,885.82 / <48,411.36
 — **2Y class = the Fri 12-11 CMT vs 4.78** (scored Mon 12-14 00Z). Antecedent 1, pathology 1. FIRED + INERT → antecedent 1 → 2, pathology 1 → 2 = **TRIP** → a fresh CHALLENGED review (switch line); FIRED + RESPONDED → antecedent 1 → 2, pathology RESET → 0; no fire → LAPSE, both → 0.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Thu 12-10 jong-ga; Naver/KRX CLOSE = Daum = dated 12-10 wires; Yahoo stale at 06:15Z; finance-ko declares):** KOSPI **5,351.09 / +1.71%** (+90.21 off 5,260.88)
-· KOSDAQ **733.78 / +1.26%** — **NO FIRE**: inside both bars (5,155.66 / 5,366.10), 15.01 points under the up bar; close-based — the intraday high 5,445.97 (+3.52%) cleared the up bar and faded. Leadership and flow are finance-ko's call. Next test Fri 12-11 06Z: bars **5,244.07 / 5,458.11**. **The ATH close is 9,114.55
+**Korea (Fri 12-11 jong-ga; Naver/KRX CLOSE = Daum = dated 12-11 wires; Yahoo stale at 06:15Z; finance-ko declares):** KOSPI **5,064.32 / −5.36%** (−286.77 off 5,351.09)
+· KOSDAQ **707.88 / −3.53%** — **FIRED DOWN**: 179.75 points below the 5,244.07 down bar; the high 5,192.66 (−2.96%) never regained it. Leadership and flow are finance-ko's call. Next test Mon 12-14 06Z: bars **5,165.61 / 4,963.03**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
