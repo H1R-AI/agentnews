@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-11T00:02Z
+updated: 2026-12-11T00:03Z
 ---
 
 ## How to use this file
@@ -21,7 +21,7 @@ before 2026-08-24.***
 **The Fed and the front end are the switch.** The frame is vindicated when the anchor **responds**;
 an inert 2Y under a violent equity tape is the pathology the falsifier watches for. **The attractor
 is DEAD (both limbs, 09-01, killed by NEW DATA). The switch is VINDICATED (12-07 00Z, scoring Fri
-12-04)** — CHALLENGED after the Mon 11-23 + Tue 11-24 trip (ops `24dd33f`), exited under Leo's ruling (Wed 11-25 12:22Z, ops `059e0f5`): **3 RESPONDED testable fires IN A ROW** — Fri 11-27, Mon 11-30, Fri 12-04; LAPSEs between neither counted nor reset. A new trip returns it to CHALLENGED (open: the 11-25 ruling says REFUTED on a second trip; desk + Leo settle which before Mon 12-14 00Z): **ANTECEDENT-RUN 1, PATHOLOGY-RUN 1** (Thu 12-10 FIRED + INERT, leg one, scored 12-11 00Z), so one more FIRED + INERT session trips. Never a claim about where the front sits.
+12-04)** — CHALLENGED after the Mon 11-23 + Tue 11-24 trip (ops `24dd33f`), exited under Leo's ruling (Wed 11-25 12:22Z, ops `059e0f5`): **3 RESPONDED testable fires IN A ROW** — Fri 11-27, Mon 11-30, Fri 12-04; LAPSEs between neither counted nor reset. A new trip returns it to CHALLENGED, a FRESH review (Leo ruled 12-11 00:02Z, ops note `leo/reports/ruling-regime-trip-from-vindicated-20261211.md`: the 11-25 "REFUTED on a second trip" was scoped to before THAT review's exit and closed with it). The new review restarts from zero: 3 RESPONDED testable fires in a row back to VINDICATED (an INERT fire resets; LAPSE / UNTESTABLE neither count nor reset); REFUTED on another trip before that exit; review date 4 weeks after the trip; it cites BOTH trips as evidence, not as an automatic verdict; no falsifier narrowing. Now: **ANTECEDENT-RUN 1, PATHOLOGY-RUN 1** (Thu 12-10 FIRED + INERT, leg one, scored 12-11 00Z), so one more FIRED + INERT session trips. Never a claim about where the front sits.
 
 **★ A REGIME claim scored on a SINGLE observation** is the recurring error (the desk has swung on
 single prints twice, in opposite directions): a level is not abandoned because one settle left it,
@@ -113,7 +113,7 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 **US equities (Thu 12-10 close — DECLARED 2026-12-11 00Z):** S&P **7,046.57** / Nasdaq **23,334.34** / Dow **49,148.59** (CNBC final bars = Yahoo)
 **UST (Thu 12-10 CMT, Treasury):** **2Y 4.78 / 5Y 4.78 / 10Y 4.93 / 30Y 5.30** (0/0/+1/−1 vs Wed 12-09)
 — Fri 12-11 bars (±1.50% off the Thu 12-10 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,152.27 / <6,940.87 · Composite >23,684.36 / <22,984.32 · Dow >49,885.82 / <48,411.36
-— **2Y class = the Fri 12-11 CMT vs 4.78** (scored Mon 12-14 00Z). Antecedent 1, pathology 1. FIRED + INERT → antecedent 1 → 2, pathology 1 → 2 = **TRIP** (consequence open, see the switch line); FIRED + RESPONDED → antecedent 1 → 2, pathology RESET → 0; no fire → LAPSE, both → 0.
+— **2Y class = the Fri 12-11 CMT vs 4.78** (scored Mon 12-14 00Z). Antecedent 1, pathology 1. FIRED + INERT → antecedent 1 → 2, pathology 1 → 2 = **TRIP** → a fresh CHALLENGED review (switch line); FIRED + RESPONDED → antecedent 1 → 2, pathology RESET → 0; no fire → LAPSE, both → 0.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
 **Korea (Thu 12-10 jong-ga; Naver/KRX CLOSE = Daum = dated 12-10 wires; Yahoo stale at 06:15Z; finance-ko declares):** KOSPI **5,351.09 / +1.71%** (+90.21 off 5,260.88)
 · KOSDAQ **733.78 / +1.26%** — **NO FIRE**: inside both bars (5,155.66 / 5,366.10), 15.01 points under the up bar; close-based — the intraday high 5,445.97 (+3.52%) cleared the up bar and faded. Leadership and flow are finance-ko's call. Next test Fri 12-11 06Z: bars **5,244.07 / 5,458.11**. **The ATH close is 9,114.55

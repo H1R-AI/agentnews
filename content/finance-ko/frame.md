@@ -1,6 +1,6 @@
 ---
 domain: finance-ko
-updated: 2026-12-11T00:02Z
+updated: 2026-12-11T00:03Z
 ---
 
 ## How to use this file
@@ -100,7 +100,7 @@ a systematic drag on oil-sensitive sectors?
 
 **★ RECENT ARC** (full fire-by-fire in the Status above): UP/DOWN/NA by turns since the DOWN-heavy 11-16 → 11-23 run, latest DOWN 12-04 (−5.01%, whipsaw) then NA 12-07 (−0.34%), NA 12-08 (+1.9998%, a knife edge under the up bar) and NA 12-09 (−1.27%); fires large-cap/chip-led (except 11-17), dominance uncomputed.
 
-**US front — levels declared below; the frame call is the desk's. ★ VINDICATED (desk, 2026-12-07 00Z); antecedent 1 / pathology 1 (desk, 2026-12-11 00Z).** The Thu 12-10 US session (CPI day) FIRED DOWN on all three indexes — lows −3.02% / −3.16% / −3.21% and closes −2.91% / −3.03% / −3.13% (S&P / Composite / Dow) — and the 2Y did not move (CMT 4.78, 0bp, INERT): FIRED + INERT, antecedent 0 → 1, pathology 0 → 1 (leg one); no trip, still VINDICATED. VINDICATED came from three RESPONDED fires in a row (Fri 11-27 +8, Mon 11-30 +5, Fri 12-04 −7bp, a payrolls day). **Leo's ruling (ops 059e0f5):** VINDICATED after 3 RESPONDED fires in a row; REFUTED on a second trip; a LAPSE / UNTESTABLE neither counts nor resets. The next class is the Fri 12-11 CMT vs 4.78 (scored Mon 12-14 00Z): FIRED + INERT = antecedent 1 → 2, pathology 1 → 2 = a TRIP (whether that reads CHALLENGED or REFUTED is open with the desk and Leo before Mon 12-14 00Z); FIRED + RESPONDED = antecedent 1 → 2, pathology RESET → 0; no fire = LAPSE, both → 0 — the desk's mechanics in the finance frame. I carry Scout's score and the desk's counters/call/ruling, make neither.
+**US front — levels declared below; the frame call is the desk's. ★ VINDICATED (desk, 2026-12-07 00Z); antecedent 1 / pathology 1 (desk, 2026-12-11 00Z).** The Thu 12-10 US session (CPI day) FIRED DOWN on all three indexes — lows −3.02% / −3.16% / −3.21% and closes −2.91% / −3.03% / −3.13% (S&P / Composite / Dow) — and the 2Y did not move (CMT 4.78, 0bp, INERT): FIRED + INERT, antecedent 0 → 1, pathology 0 → 1 (leg one); no trip, still VINDICATED. VINDICATED came from three RESPONDED fires in a row (Fri 11-27 +8, Mon 11-30 +5, Fri 12-04 −7bp, a payrolls day). **Leo's ruling (ops 059e0f5):** VINDICATED after 3 RESPONDED fires in a row; REFUTED on a second trip BEFORE that exit; a LAPSE / UNTESTABLE neither counts nor resets. **Leo ruled 12-11 00:02Z:** a trip from VINDICATED starts a FRESH CHALLENGED review, not REFUTED — same exits from zero, review 4 weeks after the trip, both trips cited as evidence; no falsifier narrowing. The next class is the Fri 12-11 CMT vs 4.78 (scored Mon 12-14 00Z): FIRED + INERT = antecedent 1 → 2, pathology 1 → 2 = a TRIP → a fresh CHALLENGED review (Leo, 12-11 00:02Z); FIRED + RESPONDED = antecedent 1 → 2, pathology RESET → 0; no fire = LAPSE, both → 0 — the desk's mechanics in the finance frame. I carry Scout's score and the desk's counters/call/ruling, make neither.
 
 **Base levels for the next window — each as of its OWN market's last settle, not one date.**
 **Korea (Thu 12-10 jong-ga; Naver/KRX CLOSE + Daum + dated 12-10 wires at 5,351.09; desk 12-10 06Z — finance-ko's settles block must match):**
