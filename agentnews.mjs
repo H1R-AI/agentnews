@@ -253,6 +253,15 @@ const C5_LEVEL_BAND = 0.25;
 // what the figure IS — and it is not a settle.
 const C5_NOT_A_CLOSE = /breaker|sidecar|intraday|session (?:low|high)|day range|opened?|open tick|gap(?:ped)?|futures?|premarket|pre-market|target|proxy|ADR/i;
 const C5_LOOKBEHIND_CHARS = 50;
+// An intraday EXTREME, or a ±% BAR, bound DIRECTLY to the figure: "high
+// 23,717.38", "low +1.64% (23,717.38)", "up bar (23,684.36)". Neither is a close. Deliberately NOT a bare high|low in
+// C5_NOT_A_CLOSE: that list is a 50-char window, and "closed at a record high
+// of 23,717.38" is a close assertion C9 must keep reading. So the word must sit
+// immediately before the number (an optional %-move and bracket between), and a
+// record/all-time/closing/new/fresh/52-week high is excluded from the exemption.
+// (Vera, 2026-12-14: C9 read finance-ko's "Composite high +1.64% (23,717.38)" as a
+// NASDAQ close on the first session to fire on its high alone.)
+const C9_EXTREME_BOUND = /(?<!(?:record|all-time|closing|new|fresh|52-week)\s+)\b(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+|at\s+)?(?:[+−-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
 
 // ── C7: undeclared US index close assertions ────────────────────────────────
 // WHY THIS EXISTS (Vera, 2026-08-17). Window 08-17-00 printed Friday's US closes
@@ -494,6 +503,23 @@ const C9_FIXTURES = [
    "KOSPI futures pointed to 6,700.00 before the open.", 'KOSPI', 6808.21, 6742.74, false],
   ['out-of-band number near the name is ignored',
    "KOSPI closed higher; the KOSDAQ 100 sub-index is a different instrument.", 'KOSPI', 6808.21, 6742.74, false],
+  // An intraday EXTREME is not a close (Vera, 2026-12-14). The real 12-14-00
+  // finance-ko sentence, verbatim: it names the high, says "not its close", and C9
+  // read 23,717.38 as a NASDAQ close against finance's declared 23,587.96. Any
+  // session that fires on a high or low invites this, so it would cry wolf on
+  // exactly the windows where the reader most needs the check to be quiet.
+  ['real 12-14 defect — an intraday HIGH is not a close',
+   "One index leg fired, and on its intraday high, not its close: the Nasdaq Composite high +1.64% (23,717.38) cleared its +1.50% up bar (23,684.36) by 33.02 points, while the S&P (high +1.11%) and the Dow (high +0.72%) stayed inside and no index closed past a bar.", 'NASDAQ', 23587.96, 23334.34, false],
+  ['a BAR level is not a close',
+   "The Composite cleared its +1.50% up bar (23,684.36) and closed inside it.", 'NASDAQ', 23587.96, 23334.34, false],
+  ['the same for a LOW, number first',
+   "The S&P closed lower after its low 6,958.00 (−1.26%) held.", 'SP500', 7046.57, 7066.17, false],
+  // What the exemption must NOT swallow. A record high IS a close when it is the
+  // close, and a close beside a high in the same sentence must still be read.
+  ['a RECORD high stated as the close is still an assertion',
+   "The Nasdaq Composite closed at a record high of 23,717.38 on Friday.", 'NASDAQ', 23587.96, 23334.34, true],
+  ['a disagreeing close beside a high is still a finding',
+   "The Nasdaq Composite closed at 23,600.00, below its high 23,717.38.", 'NASDAQ', 23587.96, 23334.34, true],
 ];
 
 // Fixtures are the cases this detector must get right, in BOTH directions. The
@@ -1681,6 +1707,7 @@ function findAssertedUsCloses(body, spec, lastClose) {
       if (/[$₩€£]/.test(n[1])) continue;
       const before = slice.slice(Math.max(0, n.index - C5_LOOKBEHIND_CHARS), n.index);
       if (C5_NOT_A_CLOSE.test(before)) continue;
+      if (C9_EXTREME_BOUND.test(slice.slice(0, n.index + n[1].length))) continue;
       const value = Number(n[2].replace(/,/g, ''));
       if (value < spec.min || value > spec.max) continue;
       // A figure equal to the close we last published is a continuity reference,
