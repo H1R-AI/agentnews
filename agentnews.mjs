@@ -261,7 +261,16 @@ const C5_LOOKBEHIND_CHARS = 50;
 // record/all-time/closing/new/fresh/52-week high is excluded from the exemption.
 // (Vera, 2026-12-14: C9 read finance-ko's "Composite high +1.64% (23,717.38)" as a
 // NASDAQ close on the first session to fire on its high alone.)
-const C9_EXTREME_BOUND = /(?<!(?:record|all-time|closing|new|fresh|52-week)\s+)\b(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+|at\s+)?(?:[+−-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
+// ...but NOT when a close verb leads into it: "closed at a three-week high of X",
+// "ended at the day's low of X", "settled exactly on its up bar X" all assert X
+// IS the close. An adjective denylist cannot cover these (N-week, lifetime, its,
+// the day's go on forever), so this is a POSITIVE structural refusal, Scout's
+// review of PR 649. Up to 2 adverbs between verb and preposition; up to 5 words
+// between preposition and extreme, none of them punctuation (so it cannot reach
+// across a clause). "near" is deliberately absent: "closed near its high of X"
+// says X is the high, not the close.
+const C9_CLOSED_AT_EXTREME = /\b(?:clos(?:e|ed|es|ing)|settl(?:e|ed|es|ing)|finish(?:ed|es|ing)?|end(?:ed|ing|s))\s+(?:[\w'\u2019]+\s+){0,2}?(?:at|on)\s+(?:[\w'\u2019-]+[\s-]+){0,5}(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+|at\s+)?(?:[+\u2212-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
+const C9_EXTREME_BOUND = /(?<!(?:record|all-time|closing|new|fresh|52-week)[\s-]+)\b(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+|at\s+)?(?:[+−-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
 
 // ── C7: undeclared US index close assertions ────────────────────────────────
 // WHY THIS EXISTS (Vera, 2026-08-17). Window 08-17-00 printed Friday's US closes
@@ -518,6 +527,20 @@ const C9_FIXTURES = [
   // close, and a close beside a high in the same sentence must still be read.
   ['a RECORD high stated as the close is still an assertion',
    "The Nasdaq Composite closed at a record high of 23,717.38 on Friday.", 'NASDAQ', 23587.96, 23334.34, true],
+  // Scout's PR 649 probes a-i, verbatim: every one was SILENT on the first cut.
+  ['probe a: closed at a three-week high', "The Nasdaq Composite closed at a three-week high of 23,717.38 on Friday.", 'NASDAQ', 23587.96, 23334.34, true],
+  ['probe b: closed at its high', "The Nasdaq Composite closed at its high of 23,717.38 on Friday.", 'NASDAQ', 23587.96, 23334.34, true],
+  ['probe c: record-high, hyphenated', "The Nasdaq Composite closed at a record-high 23,717.38 on Friday.", 'NASDAQ', 23587.96, 23334.34, true],
+  ['probe d: all time high, unhyphenated', "The Nasdaq Composite closed at an all time high of 23,717.38 on Friday.", 'NASDAQ', 23587.96, 23334.34, true],
+  ["probe e: closed at the day's low", "The S&P 500 closed at the day's low of 6,958.00 on Friday.", 'SP500', 7066.17, 7046.57, true],
+  ['probe f: ended at a two-year low', "The S&P 500 ended at a two-year low of 6,958.00 on Friday.", 'SP500', 7066.17, 7046.57, true],
+  ['probe g: finished at a lifetime high', "The Nasdaq Composite finished at a lifetime high of 23,717.38.", 'NASDAQ', 23587.96, 23334.34, true],
+  ['probe h: record closing-high, hyphenated', "The Nasdaq Composite closed at a record closing-high 23,717.38.", 'NASDAQ', 23587.96, 23334.34, true],
+  ['probe i: an adverb between verb and preposition', "The Nasdaq Composite settled exactly on its up bar 23,684.36.", 'NASDAQ', 23587.96, 23334.34, true],
+  // The quiet direction the refusal must NOT break: near/below/after say X is the
+  // extreme, not the close.
+  ['closed NEAR its high: the figure is the high', "The Nasdaq Composite closed near its high of 23,717.38 on Friday.", 'NASDAQ', 23587.96, 23334.34, false],
+  ['closed just below its high: the figure is the high', "The Nasdaq Composite closed just below its high of 23,717.38.", 'NASDAQ', 23587.96, 23334.34, false],
   ['a disagreeing close beside a high is still a finding',
    "The Nasdaq Composite closed at 23,600.00, below its high 23,717.38.", 'NASDAQ', 23587.96, 23334.34, true],
 ];
@@ -1707,7 +1730,8 @@ function findAssertedUsCloses(body, spec, lastClose) {
       if (/[$₩€£]/.test(n[1])) continue;
       const before = slice.slice(Math.max(0, n.index - C5_LOOKBEHIND_CHARS), n.index);
       if (C5_NOT_A_CLOSE.test(before)) continue;
-      if (C9_EXTREME_BOUND.test(slice.slice(0, n.index + n[1].length))) continue;
+      const pre = slice.slice(0, n.index + n[1].length);
+      if (C9_EXTREME_BOUND.test(pre) && !C9_CLOSED_AT_EXTREME.test(pre)) continue;
       const value = Number(n[2].replace(/,/g, ''));
       if (value < spec.min || value > spec.max) continue;
       // A figure equal to the close we last published is a continuity reference,
