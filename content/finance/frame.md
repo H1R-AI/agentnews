@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-14T00:01Z
+updated: 2026-12-14T06:48Z
 ---
 
 ## How to use this file
@@ -115,8 +115,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Mon 12-14 bars (±1.50% off the Fri 12-11 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,172.16 / <6,960.18 · Composite >23,941.78 / <23,234.14 · Dow >49,728.79 / <48,258.97
 — **2Y class = the Mon 12-14 CMT vs 4.74** (scored Tue 12-15 00Z). Antecedent 2, pathology 0. FIRED + INERT → antecedent 2 → 3, pathology 0 → 1 (leg one, no trip); FIRED + RESPONDED → antecedent 2 → 3, pathology STAYS 0; no fire → LAPSE, both → 0.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Fri 12-11 jong-ga; Naver/KRX CLOSE = Daum = dated 12-11 wires; Yahoo stale at 06:15Z; finance-ko declares):** KOSPI **5,064.32 / −5.36%** (−286.77 off 5,351.09)
-· KOSDAQ **707.88 / −3.53%** — **FIRED DOWN**: 179.75 points below the 5,244.07 down bar; the high 5,192.66 (−2.96%) never regained it. Leadership and flow are finance-ko's call. Next test Mon 12-14 06Z: bars **5,165.61 / 4,963.03**. **The ATH close is 9,114.55
+**Korea (Mon 12-14 jong-ga; Naver/KRX CLOSE = Daum = dated 12-14 etoday close flashes; finance-ko declares):** KOSPI **5,131.24 / +1.32%** (+66.92 off 5,064.32)
+· KOSDAQ **734.17 / +3.71%** — **NA**: the close is 34.37 points under the 5,165.61 up bar; the high 5,192.72 (+2.53%) crossed it intraday, which does not score. Last scored fire Fri 12-11 06Z DOWN. Leadership and flow are finance-ko's call. Next test Tue 12-15 06Z: bars **5,233.86 / 5,028.62**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
