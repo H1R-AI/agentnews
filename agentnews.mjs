@@ -254,7 +254,10 @@ const C5_LEVEL_BAND = 0.25;
 const C5_NOT_A_CLOSE = /breaker|sidecar|intraday|session (?:low|high)|day range|opened?|open tick|gap(?:ped)?|futures?|premarket|pre-market|target|proxy|ADR/i;
 const C5_LOOKBEHIND_CHARS = 50;
 // An intraday EXTREME, or a ±% BAR, bound DIRECTLY to the figure: "high
-// 23,717.38", "low +1.64% (23,717.38)", "up bar (23,684.36)". Neither is a close. Deliberately NOT a bare high|low in
+// 23,717.38", "low +1.64% (23,717.38)", "up bar (23,684.36)". Neither is a close.
+// The only connector is "of": "high of X" labels X as the high, "high at X" does
+// not ("closed near its high at X" says X is where it closed; Scout, PR 649).
+// Deliberately NOT a bare high|low in
 // C5_NOT_A_CLOSE: that list is a 50-char window, and "closed at a record high
 // of 23,717.38" is a close assertion C9 must keep reading. So the word must sit
 // immediately before the number (an optional %-move and bracket between), and a
@@ -269,8 +272,11 @@ const C5_LOOKBEHIND_CHARS = 50;
 // between preposition and extreme, none of them punctuation (so it cannot reach
 // across a clause). "near" is deliberately absent: "closed near its high of X"
 // says X is the high, not the close.
-const C9_CLOSED_AT_EXTREME = /\b(?:clos(?:e|ed|es|ing)|settl(?:e|ed|es|ing)|finish(?:ed|es|ing)?|end(?:ed|ing|s))\s+(?:[\w'\u2019]+\s+){0,2}?(?:at|on)\s+(?:[\w'\u2019-]+[\s-]+){0,5}(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+|at\s+)?(?:[+\u2212-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
-const C9_EXTREME_BOUND = /(?<!(?:record|all-time|closing|new|fresh|52-week)[\s-]+)\b(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+|at\s+)?(?:[+−-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
+const C9_CLOSED_AT_EXTREME = /\b(?:clos(?:e|ed|es|ing)|settl(?:e|ed|es|ing)|finish(?:ed|es|ing)?|end(?:ed|ing|s))\s+(?:[\w'\u2019]+,?\s+){0,2}?(?:at|on)\s+(?:[\w'\u2019-]+[\s-]+){0,5}(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+|at\s+)?(?:[+\u2212-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
+// ...and NOT when the figure is followed by "at the close" / "on the bell":
+// "rose 1.6% to a three-week high of X at the close" asserts X is the close.
+const C9_CLOSE_MARKER_AFTER = /^\s*(?:at|on)\s+(?:the\s+)?(?:close|bell|settle(?:ment)?)\b/i;
+const C9_EXTREME_BOUND = /(?<!(?:record|all-time|closing|new|fresh|52-week)[\s-]+)\b(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+)?(?:[+−-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
 
 // ── C7: undeclared US index close assertions ────────────────────────────────
 // WHY THIS EXISTS (Vera, 2026-08-17). Window 08-17-00 printed Friday's US closes
@@ -537,6 +543,12 @@ const C9_FIXTURES = [
   ['probe g: finished at a lifetime high', "The Nasdaq Composite finished at a lifetime high of 23,717.38.", 'NASDAQ', 23587.96, 23334.34, true],
   ['probe h: record closing-high, hyphenated', "The Nasdaq Composite closed at a record closing-high 23,717.38.", 'NASDAQ', 23587.96, 23334.34, true],
   ['probe i: an adverb between verb and preposition', "The Nasdaq Composite settled exactly on its up bar 23,684.36.", 'NASDAQ', 23587.96, 23334.34, true],
+  // Scout's second probe set (re-review of 78ef5e2), verbatim: all SILENT there.
+  ['probe k: closed off its high AT X', "The Nasdaq Composite closed off its high at 23,650.00 on Friday.", 'NASDAQ', 23587.96, 23334.34, true],
+  ['probe l: closed near its high AT X', "The Nasdaq Composite closed near its high at 23,650.00 on Friday.", 'NASDAQ', 23587.96, 23334.34, true],
+  ['probe t: comma, near its low AT X', "The S&P 500 closed lower, near its low at 6,958.00.", 'SP500', 7066.17, 7046.57, true],
+  ['probe n: comma after the adverb', "The Nasdaq Composite ended higher, at a three-week high of 23,717.38.", 'NASDAQ', 23587.96, 23334.34, true],
+  ['probe o: close marker AFTER the figure', "The Nasdaq Composite rose 1.6% to a three-week high of 23,717.38 at the close.", 'NASDAQ', 23587.96, 23334.34, true],
   // The quiet direction the refusal must NOT break: near/below/after say X is the
   // extreme, not the close.
   ['closed NEAR its high: the figure is the high', "The Nasdaq Composite closed near its high of 23,717.38 on Friday.", 'NASDAQ', 23587.96, 23334.34, false],
@@ -1731,7 +1743,9 @@ function findAssertedUsCloses(body, spec, lastClose) {
       const before = slice.slice(Math.max(0, n.index - C5_LOOKBEHIND_CHARS), n.index);
       if (C5_NOT_A_CLOSE.test(before)) continue;
       const pre = slice.slice(0, n.index + n[1].length);
-      if (C9_EXTREME_BOUND.test(pre) && !C9_CLOSED_AT_EXTREME.test(pre)) continue;
+      const post = slice.slice(n.index + n[0].length);
+      if (C9_EXTREME_BOUND.test(pre) && !C9_CLOSED_AT_EXTREME.test(pre)
+          && !C9_CLOSE_MARKER_AFTER.test(post)) continue;
       const value = Number(n[2].replace(/,/g, ''));
       if (value < spec.min || value > spec.max) continue;
       // A figure equal to the close we last published is a continuity reference,
