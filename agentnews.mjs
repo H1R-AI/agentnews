@@ -306,10 +306,13 @@ const C9_EXTREME_BOUND = /(?<!(?:record|all-time|closing|new|fresh|52-week)[\s-]
 // cut and 8 more on the second (a close verb BEFORE the label, the noun "close",
 // present tense, a point move as the partner). Guard (3) as a whole-sentence
 // refusal is Scout's design.
-// Still quiet about, on purpose: a sentence that names bars and gives a real
-// close as one side of a bare LEVEL / LEVEL pair with no close word at all. Close
-// context then comes only from a NEIGHBOURING sentence, which is the case the
-// exemption exists for.
+// Still quiet about, on purpose (PINNED as an expect-quiet RESIDUAL fixture so
+// the gap stays visible): a real close in a bare LEVEL / LEVEL pair under a bars
+// label whose only close word is the plural noun "closes", e.g. "Tuesday closes,
+// all inside the bars: S&P 6,990.00 / 6,984.58". That is the same surface as the
+// real sentence ("bars off the Mon closes"), and no mechanical test found splits
+// them without breaking the target (Scout's N10, round 4). If a reporter writes
+// it, C9 and C7 stay silent.
 const C9_LEVEL = String.raw`\d{1,3}(?:,\d{3})*\.\d{1,2}`;
 const C9_PAIR_BEFORE = new RegExp(String.raw`(?<![\d,.])(${C9_LEVEL})\s*\/\s*$`);
 const C9_CHAIN_BEFORE = new RegExp(String.raw`\d(?:,\d{3})*\.\d{1,2}\s*\/\s*${C9_LEVEL}\s*\/\s*$`);
@@ -704,6 +707,11 @@ const C9_FIXTURES = [
    "The Mon closes are in the frame. Against the Tue bars, S&P 6,990.00 / 6,950.00 (Tue / low). That is where it closed.", 'SP500', 6984.58, 7066.17, true],
   ['isolate the FIGURE sentence',
    "The Mon closes are in the frame. Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81. Its level: 6,990.00 / 6,950.00 (Tue / low).", 'SP500', 6984.58, 7066.17, true],
+  // RESIDUAL, pinned (Scout N10, round 4). This is a REAL close the rule MISSES.
+  // Expect-quiet so the gap is recorded and any change in it is loud; it is not
+  // an endorsement. See the comment above C9_LEVEL.
+  ['RESIDUAL N10: plural noun closes as the only close word (a known miss)',
+   "Tuesday closes, all inside the bars: S&P 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', 6984.58, 7066.17, false],
   ['vs. is not a sentence end: the labelled pair stays quiet',
    "Tue bars vs. Mon closes: S&P 7,089.35 / 6,879.81.", 'SP500', 6984.58, 7066.17, false],
 ];
