@@ -277,6 +277,32 @@ const C9_CLOSED_AT_EXTREME = /\b(?:clos(?:e|ed|es|ing)|settl(?:e|ed|es|ing)|fini
 // "rose 1.6% to a three-week high of X at the close" asserts X is the close.
 const C9_CLOSE_MARKER_AFTER = /^\s*(?:at|on)\s+(?:the\s+)?(?:close|bell|settle(?:ment)?)\b/i;
 const C9_EXTREME_BOUND = /(?<!(?:record|all-time|closing|new|fresh|52-week)[\s-]+)\b(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+)?(?:[+−-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
+// A BAR PAIR is not a close either: "Tue 12-15 bars off the Mon closes: S&P
+// 7,089.35 / 6,879.81, ... Dow 49,227.04 / 47,772.06" lists each index's up and
+// down bar as LEVEL / LEVEL. "closes" there names the BASE the bars are computed
+// off, and it supplied C9's close context, so both pairs were read as closes and
+// C9 warned on main against finance's declared 6,984.58 / 48,499.55 (Vera,
+// 2026-12-15, finance-ko 12-15-00). Exempt a figure only when BOTH hold:
+//   (1) it is one side of a LEVEL / LEVEL pair. A %-move is not a level, so the
+//       house close form "6,984.58 / -1.15%" is NOT a pair and is still read;
+//   (2) "bar" or "bars" appears in the SAME SENTENCE, BEFORE the index mention.
+//       A closes-list that only mentions the bars AFTER the figures ("closes
+//       6,984.58 / ... all inside the bars") is still read.
+// What this stays QUIET about, on purpose: a sentence that labels a pair as bars
+// and then also puts a real close inside a LEVEL / LEVEL pair. No edition writes
+// a close that way; the house form pairs a close with its %-move.
+const C9_PAIR_PARTNER_BEFORE = /\d(?:,\d{3})*\.\d{1,2}\s*\/\s*$/;
+const C9_PAIR_PARTNER_AFTER = /^\s*\/\s*\d{1,3}(?:,\d{3})*\.\d{1,2}\b(?!\s*%)/;
+const C9_BAR_LABEL = /\bbars?\b/i;
+function c9SentenceBefore(text, idx) {
+  const back = text.slice(Math.max(0, idx - C7_CONTEXT_LOOKBACK), idx);
+  // A sentence ends at . ! ? followed by whitespace; a decimal point is not one.
+  let cut = 0;
+  const re = /[.!?](?=\s)/g;
+  let s;
+  while ((s = re.exec(back)) !== null) cut = s.index + 1;
+  return back.slice(cut);
+}
 
 // ── C7: undeclared US index close assertions ────────────────────────────────
 // WHY THIS EXISTS (Vera, 2026-08-17). Window 08-17-00 printed Friday's US closes
@@ -525,8 +551,11 @@ const C9_FIXTURES = [
   // exactly the windows where the reader most needs the check to be quiet.
   ['real 12-14 defect — an intraday HIGH is not a close',
    "One index leg fired, and on its intraday high, not its close: the Nasdaq Composite high +1.64% (23,717.38) cleared its +1.50% up bar (23,684.36) by 33.02 points, while the S&P (high +1.11%) and the Dow (high +0.72%) stayed inside and no index closed past a bar.", 'NASDAQ', 23587.96, 23334.34, false],
+  // This fixture said "The Composite cleared ..." until 2026-12-15. A bare
+  // "Composite" is not a NASDAQ mention, so the detector never saw the sentence
+  // and the fixture passed whatever the code did. It now names the Nasdaq.
   ['a BAR level is not a close',
-   "The Composite cleared its +1.50% up bar (23,684.36) and closed inside it.", 'NASDAQ', 23587.96, 23334.34, false],
+   "The Nasdaq Composite cleared its +1.50% up bar (23,684.36) and closed inside it.", 'NASDAQ', 23587.96, 23334.34, false],
   ['the same for a LOW, number first',
    "The S&P closed lower after its low 6,958.00 (−1.26%) held.", 'SP500', 7046.57, 7066.17, false],
   // What the exemption must NOT swallow. A record high IS a close when it is the
@@ -555,6 +584,26 @@ const C9_FIXTURES = [
   ['closed just below its high: the figure is the high', "The Nasdaq Composite closed just below its high of 23,717.38.", 'NASDAQ', 23587.96, 23334.34, false],
   ['a disagreeing close beside a high is still a finding',
    "The Nasdaq Composite closed at 23,600.00, below its high 23,717.38.", 'NASDAQ', 23587.96, 23334.34, true],
+  // BAR PAIRS (Vera, 2026-12-15). The real finance-ko 12-15-00 sentence, verbatim.
+  ['real 12-15 defect: S&P bar pair off the closes is not a close',
+   "no fire = both stay 0. Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81, Composite 23,658.38 / 22,959.12, Dow 49,227.04 / 47,772.06.", 'SP500', 6984.58, 7066.17, false],
+  ['real 12-15 defect: Dow bar pair off the closes is not a close',
+   "no fire = both stay 0. Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81, Composite 23,658.38 / 22,959.12, Dow 49,227.04 / 47,772.06.", 'DOW', 48499.55, 49002.00, false],
+  ['same body with Nasdaq named: the pair is not a close',
+   "Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81, Nasdaq 23,658.38 / 22,959.12, Dow 49,227.04 / 47,772.06.", 'NASDAQ', 23308.75, 23587.96, false],
+  // What the exemption must NOT swallow.
+  ['bars sentence, close written as LEVEL / %: still read',
+   "Tue 12-15 bars off the Mon closes: the S&P closed 6,990.00 / -1.07%.", 'SP500', 6984.58, 7066.17, true],
+  // Unsigned: a signed move ("-1.07%") is already refused by the digit test, so
+  // only this form exercises the %-lookahead.
+  ['bars sentence, close written as LEVEL / unsigned %: still read',
+   "Tue 12-15 bars off the Mon closes: the S&P closed 6,990.00 / 1.07% lower.", 'SP500', 6984.58, 7066.17, true],
+  ['a LEVEL / LEVEL pair with no bar label is still read',
+   "US stocks closed lower Monday: S&P 6,990.00 / 6,879.81 on the day.", 'SP500', 6984.58, 7066.17, true],
+  ['bars named only AFTER the figures: still read',
+   "Monday closes: S&P 6,990.00 / 6,879.81, all inside the bars.", 'SP500', 6984.58, 7066.17, true],
+  ['bars in the PREVIOUS sentence do not exempt this one',
+   "The Tue bars are in the frame. US stocks closed lower: S&P 6,990.00 / 6,879.81.", 'SP500', 6984.58, 7066.17, true],
 ];
 
 // Fixtures are the cases this detector must get right, in BOTH directions. The
@@ -1746,6 +1795,8 @@ function findAssertedUsCloses(body, spec, lastClose) {
       const post = slice.slice(n.index + n[0].length);
       if (C9_EXTREME_BOUND.test(pre) && !C9_CLOSED_AT_EXTREME.test(pre)
           && !C9_CLOSE_MARKER_AFTER.test(post)) continue;
+      if ((C9_PAIR_PARTNER_BEFORE.test(pre) || C9_PAIR_PARTNER_AFTER.test(post))
+          && C9_BAR_LABEL.test(c9SentenceBefore(text, m.index))) continue;
       const value = Number(n[2].replace(/,/g, ''));
       if (value < spec.min || value > spec.max) continue;
       // A figure equal to the close we last published is a continuity reference,
