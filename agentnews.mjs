@@ -277,6 +277,73 @@ const C9_CLOSED_AT_EXTREME = /\b(?:clos(?:e|ed|es|ing)|settl(?:e|ed|es|ing)|fini
 // "rose 1.6% to a three-week high of X at the close" asserts X is the close.
 const C9_CLOSE_MARKER_AFTER = /^\s*(?:at|on)\s+(?:the\s+)?(?:close|bell|settle(?:ment)?)\b/i;
 const C9_EXTREME_BOUND = /(?<!(?:record|all-time|closing|new|fresh|52-week)[\s-]+)\b(?:high|low|(?:up|down|upper|lower)\s+bar)\s+(?:of\s+)?(?:[+−-]?\d+(?:\.\d+)?%\s*)?\(?\s*$/i;
+// A BAR PAIR is not a close either: "Tue 12-15 bars off the Mon closes: S&P
+// 7,089.35 / 6,879.81, ... Dow 49,227.04 / 47,772.06" lists each index's up and
+// down bar as LEVEL / LEVEL. "closes" there names the BASE the bars are computed
+// off, and it supplied C9's close context, so both pairs were read as closes and
+// C9 warned on main against finance's declared 6,984.58 / 48,499.55 (Vera,
+// 2026-12-15, finance-ko 12-15-00). This sits in findAssertedUsCloses, which C7
+// SHARES, so it exempts the figure for C7 too (a bar is not a close there either).
+// Exempt a figure only when ALL hold:
+//   (1) it is one side of exactly ONE LEVEL / LEVEL pair, and the PARTNER is
+//       inside the index's band. A chain (high/low/close) is not a pair; a %-move
+//       or a point move ("/ 5.42 points") is not a level of this index, so the
+//       house close form "6,984.58 / -1.15%" is still read;
+//   (2) "bar" or "bars" appears in the sentence holding the FIGURE (not the
+//       mention), before it. A sentence ends at . ! ? before whitespace (not
+//       "vs." or "U.S."), at ";" and at a newline, so a heading or the previous
+//       bullet cannot lend its label;
+//   (3) NO close word anywhere in the span that GRANTED close context (figure
+//       minus lookback+context, plus context), not just the figure's sentence:
+//       closed / settled / finished / ended, the -ing forms, bare close / settle
+//       / finish, or closes / settles / finishes / ends followed by at, up, down,
+//       higher, lower or a digit. Close CONTEXT crosses ; . and newlines, so a
+//       refusal that reads less than that span misses the very word that made
+//       the figure a close (Scout, round 3: "US stocks closed lower Tuesday; all
+//       three stayed inside their bars: S&P ..."). The real sentence survives
+//       because its only close word is the plural noun "closes" naming the base.
+// Scout's PR 656 probes, two rounds, are fixtures: 7 of 8 went SILENT on the first
+// cut and 8 more on the second (a close verb BEFORE the label, the noun "close",
+// present tense, a point move as the partner). Guard (3) as a whole-sentence
+// refusal is Scout's design.
+// Still quiet about, on purpose (PINNED as an expect-quiet RESIDUAL fixture so
+// the gap stays visible): a real close in a bare LEVEL / LEVEL pair under a bars
+// label whose only close word is the plural noun "closes", e.g. "Tuesday closes,
+// all inside the bars: S&P 6,990.00 / 6,984.58". That is the same surface as the
+// real sentence ("bars off the Mon closes"), and no mechanical test found splits
+// them without breaking the target (Scout's N10, round 4). If a reporter writes
+// it, C9 and C7 stay silent.
+const C9_LEVEL = String.raw`\d{1,3}(?:,\d{3})*\.\d{1,2}`;
+const C9_PAIR_BEFORE = new RegExp(String.raw`(?<![\d,.])(${C9_LEVEL})\s*\/\s*$`);
+const C9_CHAIN_BEFORE = new RegExp(String.raw`\d(?:,\d{3})*\.\d{1,2}\s*\/\s*${C9_LEVEL}\s*\/\s*$`);
+const C9_PAIR_AFTER = new RegExp(String.raw`^\s*\/\s*(${C9_LEVEL})\b`);
+const C9_CHAIN_AFTER = new RegExp(String.raw`^\s*\/\s*${C9_LEVEL}\s*\/\s*[+−-]?\d`);
+const C9_BAR_LABEL = /\bbars?\b/i;
+const C9_CLOSE_WORD = /\b(?:closed|settled|finished|ended|closing|settling|finishing|ending|close|settle|finish)\b|\b(?:closes|settles|finishes|ends)\s+(?:at|up|down|higher|lower|\d)/i;
+const C9_SENTENCE_END = /(?<!\bvs)(?<!\bU\.S)[.!?](?=\s)|;|\n/g;
+function c9IsLabelledBarPair(text, figIdx, pre, post, spec) {
+  const inBand = (m) => {
+    if (!m) return false;
+    const v = Number(m[1].replace(/,/g, ''));
+    return v >= spec.min && v <= spec.max;
+  };
+  const before = inBand(pre.match(C9_PAIR_BEFORE)), after = inBand(post.match(C9_PAIR_AFTER));
+  const pair = (before && !after && !C9_CHAIN_BEFORE.test(pre))
+            || (after && !before && !C9_CHAIN_AFTER.test(post));
+  if (!pair) return false;
+  const back = text.slice(Math.max(0, figIdx - 400), figIdx);
+  let cut = 0, s;
+  C9_SENTENCE_END.lastIndex = 0;
+  while ((s = C9_SENTENCE_END.exec(back)) !== null) cut = s.index + s[0].length;
+  const head = back.slice(cut);
+  if (!C9_BAR_LABEL.test(head)) return false;
+  // The span that can grant close context: the mention sits up to
+  // C5_CONTEXT_CHARS before the figure, and context reaches C7_CONTEXT_LOOKBACK
+  // behind the mention and C5_CONTEXT_CHARS ahead of it.
+  const span = text.slice(Math.max(0, figIdx - C7_CONTEXT_LOOKBACK - C5_CONTEXT_CHARS),
+                          figIdx + C5_CONTEXT_CHARS);
+  return !C9_CLOSE_WORD.test(span);
+}
 
 // ── C7: undeclared US index close assertions ────────────────────────────────
 // WHY THIS EXISTS (Vera, 2026-08-17). Window 08-17-00 printed Friday's US closes
@@ -525,8 +592,11 @@ const C9_FIXTURES = [
   // exactly the windows where the reader most needs the check to be quiet.
   ['real 12-14 defect — an intraday HIGH is not a close',
    "One index leg fired, and on its intraday high, not its close: the Nasdaq Composite high +1.64% (23,717.38) cleared its +1.50% up bar (23,684.36) by 33.02 points, while the S&P (high +1.11%) and the Dow (high +0.72%) stayed inside and no index closed past a bar.", 'NASDAQ', 23587.96, 23334.34, false],
+  // This fixture said "The Composite cleared ..." until 2026-12-15. A bare
+  // "Composite" is not a NASDAQ mention, so the detector never saw the sentence
+  // and the fixture passed whatever the code did. It now names the Nasdaq.
   ['a BAR level is not a close',
-   "The Composite cleared its +1.50% up bar (23,684.36) and closed inside it.", 'NASDAQ', 23587.96, 23334.34, false],
+   "The Nasdaq Composite cleared its +1.50% up bar (23,684.36) and closed inside it.", 'NASDAQ', 23587.96, 23334.34, false],
   ['the same for a LOW, number first',
    "The S&P closed lower after its low 6,958.00 (−1.26%) held.", 'SP500', 7046.57, 7066.17, false],
   // What the exemption must NOT swallow. A record high IS a close when it is the
@@ -555,6 +625,95 @@ const C9_FIXTURES = [
   ['closed just below its high: the figure is the high', "The Nasdaq Composite closed just below its high of 23,717.38.", 'NASDAQ', 23587.96, 23334.34, false],
   ['a disagreeing close beside a high is still a finding',
    "The Nasdaq Composite closed at 23,600.00, below its high 23,717.38.", 'NASDAQ', 23587.96, 23334.34, true],
+  // BAR PAIRS (Vera, 2026-12-15). The real finance-ko 12-15-00 sentence, verbatim.
+  ['real 12-15 defect: S&P bar pair off the closes is not a close',
+   "no fire = both stay 0. Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81, Composite 23,658.38 / 22,959.12, Dow 49,227.04 / 47,772.06.", 'SP500', 6984.58, 7066.17, false],
+  ['real 12-15 defect: Dow bar pair off the closes is not a close',
+   "no fire = both stay 0. Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81, Composite 23,658.38 / 22,959.12, Dow 49,227.04 / 47,772.06.", 'DOW', 48499.55, 49002.00, false],
+  ['same body with Nasdaq named: the pair is not a close',
+   "Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81, Nasdaq 23,658.38 / 22,959.12, Dow 49,227.04 / 47,772.06.", 'NASDAQ', 23308.75, 23587.96, false],
+  // What the exemption must NOT swallow.
+  ['bars sentence, close written as LEVEL / %: still read',
+   "Tue 12-15 bars off the Mon closes: the S&P closed 6,990.00 / -1.07%.", 'SP500', 6984.58, 7066.17, true],
+  ['bars sentence, close written as LEVEL / unsigned %: still read',
+   "Tue 12-15 bars off the Mon closes: the S&P closed 6,990.00 / 1.07% lower.", 'SP500', 6984.58, 7066.17, true],
+  ['a LEVEL / LEVEL pair with no bar label is still read',
+   "US stocks closed lower Monday: S&P 6,990.00 / 6,879.81 on the day.", 'SP500', 6984.58, 7066.17, true],
+  ['bars named only AFTER the figures: still read',
+   "Monday closes: S&P 6,990.00 / 6,879.81, all inside the bars.", 'SP500', 6984.58, 7066.17, true],
+  ['bars in the PREVIOUS sentence do not exempt this one',
+   "The Tue bars are in the frame. US stocks closed lower: S&P 6,990.00 / 6,879.81.", 'SP500', 6984.58, 7066.17, true],
+  // Scout's PR 656 probes (12:24Z): every one SILENT on the first cut.
+  ['probe P1: an H/L/C chain is not a pair',
+   "No leg reached its Tue bars: the S&P high/low/close was 7,050.00 / 6,950.00 / 6,990.00.", 'SP500', 6984.58, 7066.17, true],
+  ['probe P8: the same chain for the Dow',
+   "No leg reached its Tue bars: the Dow high/low/close was 49,100.00 / 48,300.00 / 48,600.00.", 'DOW', 48499.55, 49002.00, true],
+  ['probe P2: a semicolon ends the labelled clause',
+   "No index reached a bar; the S&P closed 6,990.00 / 7,040.00 (Tue / intraday high).", 'SP500', 6984.58, 7066.17, true],
+  ['probe P3: a newline ends a bullet with no period',
+   "- Tue bars: see the frame\n- US stocks closed lower: S&P 6,990.00 / 6,950.00 (close / low)", 'SP500', 6984.58, 7066.17, true],
+  ['probe P4: a heading does not label the next line',
+   "### Tue bars\nUS stocks closed lower: S&P 6,990.00 / 6,950.00 (close / low)", 'SP500', 6984.58, 7066.17, true],
+  ['probe P5: a close verb after the label',
+   "With the bar for a January cut raised, US stocks closed lower: S&P 6,990.00 / 6,950.00.", 'SP500', 6984.58, 7066.17, true],
+  ['probe P7: the label is judged in the FIGURE sentence, not the mention',
+   "Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81. It closed 6,990.00 / 6,950.00.", 'SP500', 6984.58, 7066.17, true],
+  // Scout's round-2 probes (12:27Z): every one SILENT at ef87075.
+  ['probe R13: a close verb BEFORE the label',
+   "US stocks closed lower Tuesday, all inside the bars: S&P 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', 6984.58, 7066.17, true],
+  ['probe R13b: the same for the Dow',
+   "US stocks closed lower Tuesday, all inside the bars: Dow 48,600.00 / 48,499.55 (Tue / Mon).", 'DOW', 48499.55, 49002.00, true],
+  ['probe R14: closed inside its bars AT the pair',
+   "The S&P closed inside its bars at 6,990.00 / 6,950.00 (close / low).", 'SP500', 6984.58, 7066.17, true],
+  ['probe P6: read in round 1, silent in round 2',
+   "The S&P closed inside its bars, close / up bar 6,990.00 / 7,089.35.", 'SP500', 6984.58, 7066.17, true],
+  ['probe R1: the singular noun close',
+   "Against the Tue bars, the S&P close / low were 6,990.00 / 6,950.00.", 'SP500', 6984.58, 7066.17, true],
+  ['probe R2: present tense closes at',
+   "Against the Tue bars, the S&P closes at 6,990.00 / 6,950.00.", 'SP500', 6984.58, 7066.17, true],
+  ['probe R3: closing at',
+   "Against the Tue bars, the S&P closing at 6,990.00 / 6,950.00.", 'SP500', 6984.58, 7066.17, true],
+  ['probe R5b: a point move is not a LEVEL partner',
+   "US stocks closed higher, inside the bars: S&P 6,990.00 / 5.42 points up.", 'SP500', 6984.58, 7066.17, true],
+  // Scout's round-3 probes (12:30Z): every one SILENT at e8a6a02.
+  ['probe N6: the close verb is behind a semicolon',
+   "US stocks closed lower Tuesday; all three stayed inside their bars: S&P 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', 6984.58, 7066.17, true],
+  ['probe N6 Dow',
+   "US stocks closed lower Tuesday; all three stayed inside their bars: Dow 48,600.00 / 48,499.55 (Tue / Mon).", 'DOW', 48499.55, 49002.00, true],
+  ['probe N8: the close verb is in the previous sentence',
+   "US stocks closed lower Tuesday. All three stayed inside their bars: S&P 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', 6984.58, 7066.17, true],
+  ['probe N7: the close verb is on the previous line',
+   "US stocks closed lower Tuesday:\n- S&P, inside both bars: 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', 6984.58, 7066.17, true],
+  ['probe N2: base form finish',
+   "US stocks finish lower Tuesday, all inside the bars: S&P 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', 6984.58, 7066.17, true],
+  ['probe N3: base form settle',
+   "US stocks settle lower Tuesday, all inside the bars: S&P 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', 6984.58, 7066.17, true],
+  // ISOLATING fixtures. Each probe above also trips another guard (all carry a
+  // close word, and in a chain the other members are hits of their own), so none
+  // fails when its OWN guard is removed. These do: no close word in the figure's
+  // sentence (close context comes from the sentence before), and the other chain
+  // members pinned to the declared and last close so only the target can hit.
+  ['isolate chain-before: the target is the LAST of a chain',
+   "The Mon closes are in the frame. No leg reached its Tue bars: the S&P high/low/last was 7,066.17 / 6,984.58 / 6,990.00.", 'SP500', 6984.58, 7066.17, true],
+  ['isolate chain-after: the target is the FIRST of a chain',
+   "The Mon closes are in the frame. No leg reached its Tue bars: the S&P last/high/low was 6,990.00 / 7,066.17 / 6,984.58.", 'SP500', 6984.58, 7066.17, true],
+  ['isolate the band: a point move as the only partner',
+   "The Mon closes are in the frame. Tue bars: S&P 6,990.00 / 5.42 points up.", 'SP500', 6984.58, 7066.17, true],
+  ['isolate the semicolon',
+   "The Mon closes are in the frame. No index reached a bar; S&P 6,990.00 / 6,950.00 (Tue / low).", 'SP500', 6984.58, 7066.17, true],
+  ['isolate the newline',
+   "The Mon closes are in the frame.\n### Tue bars\nS&P 6,990.00 / 6,950.00 (Tue / low).", 'SP500', 6984.58, 7066.17, true],
+  ['isolate the refusal SPAN: the close word is in the NEXT sentence',
+   "The Mon closes are in the frame. Against the Tue bars, S&P 6,990.00 / 6,950.00 (Tue / low). That is where it closed.", 'SP500', 6984.58, 7066.17, true],
+  ['isolate the FIGURE sentence',
+   "The Mon closes are in the frame. Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81. Its level: 6,990.00 / 6,950.00 (Tue / low).", 'SP500', 6984.58, 7066.17, true],
+  // RESIDUAL, pinned (Scout N10, round 4). This is a REAL close the rule MISSES.
+  // Expect-quiet so the gap is recorded and any change in it is loud; it is not
+  // an endorsement. See the comment above C9_LEVEL.
+  ['RESIDUAL N10: plural noun closes as the only close word (a known miss)',
+   "Tuesday closes, all inside the bars: S&P 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', 6984.58, 7066.17, false],
+  ['vs. is not a sentence end: the labelled pair stays quiet',
+   "Tue bars vs. Mon closes: S&P 7,089.35 / 6,879.81.", 'SP500', 6984.58, 7066.17, false],
 ];
 
 // Fixtures are the cases this detector must get right, in BOTH directions. The
@@ -608,6 +767,16 @@ const C7_FIXTURES = [
   // coverage we do not have. The two directions are not symmetric because the
   // BANDS are not: NASDAQ's 5,000-60,000 swallows Dow levels, SP500's does not.)
   // The third surface form must actually reach the detector.
+  // C7 shares findAssertedUsCloses, so the C9 bar-pair exemption reaches it too
+  // (Scout, PR 656). A chain with a real close must still be an undeclared assertion.
+  ['probe P1 as C7: an H/L/C chain under a bars label is still read',
+    "No leg reached its Tue bars: the S&P high/low/close was 7,050.00 / 6,950.00 / 6,990.00.", 'SP500', null, true],
+  ['probe R13 as C7: a close verb before the bars label is still read',
+    "US stocks closed lower Tuesday, all inside the bars: S&P 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', null, true],
+  ['probe N6 as C7: the close verb behind a semicolon is still read',
+    "US stocks closed lower Tuesday; all three stayed inside their bars: S&P 6,990.00 / 6,984.58 (Tue / Mon).", 'SP500', null, true],
+  ['C7: a labelled bar pair is not an undeclared close',
+    "Tue 12-15 bars off the Mon closes: S&P 7,089.35 / 6,879.81.", 'SP500', null, false],
   ['SP500 surface form (no ampersand) is an assertion',
     'US stocks closed lower Monday — SP500 7,686.14 / -0.33%.', 'SP500', null, true],
 ];
@@ -1746,6 +1915,7 @@ function findAssertedUsCloses(body, spec, lastClose) {
       const post = slice.slice(n.index + n[0].length);
       if (C9_EXTREME_BOUND.test(pre) && !C9_CLOSED_AT_EXTREME.test(pre)
           && !C9_CLOSE_MARKER_AFTER.test(post)) continue;
+      if (c9IsLabelledBarPair(text, m.index + n.index + n[1].length, pre, post, spec)) continue;
       const value = Number(n[2].replace(/,/g, ''));
       if (value < spec.min || value > spec.max) continue;
       // A figure equal to the close we last published is a continuity reference,
