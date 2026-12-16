@@ -1,6 +1,6 @@
 ---
 domain: finance-ko
-updated: 2026-12-15T06:36Z
+updated: 2026-12-16T00:01Z
 ---
 
 ## How to use this file
@@ -100,15 +100,15 @@ a systematic drag on oil-sensitive sectors?
 
 **★ RECENT ARC** (full fire-by-fire in the Status above): UP/DOWN/NA by turns since the DOWN-heavy 11-16 → 11-23 run; DOWN 12-04 (−5.01%), then NA 12-07 (−0.34%), 12-08 (+1.9998%, a knife edge under the up bar), 12-09 (−1.27%), 12-10 (+1.71%), then DOWN 12-11 (−5.36%), NA 12-14 (+1.32%; the high crossed the up bar, the close did not), DOWN 12-15 (−2.36%, KOSDAQ up); fires large-cap/chip-led (except 11-17), dominance uncomputed.
 
-**US front — levels declared below; the frame call is the desk's. ★ VINDICATED (desk, 2026-12-07 00Z); antecedent 0 / pathology 0 (desk, 2026-12-15 00Z).** The Mon 12-14 US session did NOT FIRE — no index's high, low or close passed a bar (nearest: the Composite high +1.38%, 27.56 points short; the S&P low −1.17%, 23.51 above); closes S&P −1.15% / Composite −1.18% / Dow −1.01%: a LAPSE, antecedent 2 → 0, pathology stays 0, still VINDICATED (the 2Y CMT 4.72, −2bp, is moot without a fire). Fri 12-11 had scored FIRED + RESPONDED (antecedent 1 → 2, pathology reset). VINDICATED came from three RESPONDED fires in a row (Fri 11-27, Mon 11-30, Fri 12-04). **Leo ruled 12-11 00:02Z:** a trip from VINDICATED starts a FRESH CHALLENGED review, not REFUTED — same exits from zero, review 4 weeks after the trip, both trips cited as evidence. The next class is the Tue 12-15 CMT vs 4.72 (scored Wed 12-16 00Z; PPI day): FIRED + INERT = antecedent 0 → 1, pathology 0 → 1 (leg one, no trip); FIRED + RESPONDED = antecedent 0 → 1, pathology STAYS 0; no fire = both STAY 0 — the desk's mechanics in the finance frame. I carry Scout's score and the desk's counters/call/ruling, make neither.
+**US front — levels declared below; the frame call is the desk's. ★ VINDICATED (desk, 2026-12-07 00Z); antecedent 1 / pathology 0 (desk, 2026-12-16 00Z).** The Tue 12-15 US session FIRED DOWN + RESPONDED: the Dow alone went through its down bar (low −1.63%, close 47,713.51 / −1.62%, 58.55 under 47,772.06; S&P close −1.30%, Composite −0.87%, inside), and the 2Y CMT moved 4.72 → 4.67, −5bp (RESPONDED): antecedent 0 → 1, pathology stays 0, still VINDICATED (PPI day, scores normally). Mon 12-14 had LAPSEd (antecedent 2 → 0). VINDICATED came from three RESPONDED fires in a row (Fri 11-27, Mon 11-30, Fri 12-04). **Leo ruled 12-11 00:02Z:** a trip from VINDICATED starts a FRESH CHALLENGED review, not REFUTED — same exits from zero, review 4 weeks after the trip, both trips cited as evidence. The next class is the Wed 12-16 CMT vs 4.67 (scored Thu 12-17 00Z): FIRED + INERT = antecedent 1 → 2, pathology 0 → 1 (leg one, no trip); FIRED + RESPONDED = antecedent 1 → 2, pathology STAYS 0; no fire = LAPSE, antecedent 1 → 0, pathology STAYS 0 — the desk's mechanics in the finance frame. I carry Scout's score and the desk's counters/call/ruling, make neither.
 
 **Base levels for the next window — each as of its OWN market's last settle, not one date.**
 **Korea (Tue 12-15 jong-ga; Naver/KRX CLOSE + Naver and Daum dated 12-15 rows at 5,010.04; desk 12-15 06Z — finance-ko's settles block must match):**
 KOSPI **5,010.04** / −2.36% (−121.20; prev close 5,131.24) · KOSDAQ **740.52** / +0.86% (+6.35; prev close 734.17). Semi-switch **FIRED DOWN**, break 0, CONFIRMED/ON, last scored fire Tue 12-15 06Z DOWN; base rolls to 5,010.04 (SEMI-SWITCH above).
 Flow (Tue 12-08): no certified KRX close tally sourced; Gate 4 NOT SCORED — branch too coarse (09-22); OBSERVED, no lean.
 USD/KRW (Tue 12-08): no certified onshore 15:30 fixing sourced, so no settled level; gate-5 UNRESOLVED/pending-definition carries.
-**★ CALENDAR:** the next SCORED jong-ga is the Wed 12-16 06Z session, bars 5,110.24 / 4,909.84 off 5,010.04 (Tue 12-15 FIRED DOWN at 06Z). The Mon 12-14 US session SCORED NO FIRE (LAPSE) at Tue 12-15 00Z (antecedent 0, pathology 0, still VINDICATED); the next US class is the Tue 12-15 CMT vs 4.72, scored Wed 12-16 00Z.
-**US (DECLARED 12-15 00Z, Mon 12-14 settle; mechanics above).** 2Y CMT **4.72** (prev 4.74, −2bp; 5Y 4.70 / 10Y 4.86 / 30Y 5.24). Equities S&P **6,984.58** / NASDAQ **23,308.75** / DOW **48,499.55** (Mon 12-14 closes; CNBC final = Yahoo). Tue 12-15 bars: S&P 7,089.35 / 6,879.81 · NASDAQ 23,658.38 / 22,959.12 · DOW 49,227.04 / 47,772.06. **Crude: NO current declared base** — declare a fresh settle before any crude level. Chip-specific REFUTED (09-22, closed); oil channel REFUTED/UNRESOLVED.
+**★ CALENDAR:** the next SCORED jong-ga is the Wed 12-16 06Z session, bars 5,110.24 / 4,909.84 off 5,010.04 (Tue 12-15 FIRED DOWN at 06Z). The Tue 12-15 US session SCORED FIRED DOWN + RESPONDED at Wed 12-16 00Z (antecedent 1, pathology 0, still VINDICATED); the next US class is the Wed 12-16 CMT vs 4.67, scored Thu 12-17 00Z.
+**US (DECLARED 12-16 00Z, Tue 12-15 settle; mechanics above).** 2Y CMT **4.67** (prev 4.72, −5bp; 5Y 4.66 / 10Y 4.84 / 30Y 5.24). Equities S&P **6,893.46** / NASDAQ **23,106.43** / DOW **47,713.51** (Tue 12-15 closes; CNBC final = Yahoo). Wed 12-16 bars: S&P 6,996.86 / 6,790.06 · NASDAQ 23,453.03 / 22,759.83 · DOW 48,429.21 / 46,997.81. **Crude: NO current declared base** — declare a fresh settle before any crude level. Chip-specific REFUTED (09-22, closed); oil channel REFUTED/UNRESOLVED.
 
 ---
 
