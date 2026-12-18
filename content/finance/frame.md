@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-18T00:01Z
+updated: 2026-12-18T06:35Z
 ---
 
 ## How to use this file
@@ -77,7 +77,7 @@ Forward rule fixed 08-31 *before any 3 or 4 had ever printed*: **|Δ| ≤3bp INE
 no indeterminate cell.** **The scoring instrument is the settle, never an intraday** — earned twice,
 each time the settle REVERSED the live read. **★★ 10-05 00Z (Fri 10-02) — FIRED + RESPONDED → RESET:** 2Y CMT **+5bp**, **no pathology**; ended eight straight lapses.
 **★ 12-18 00Z (scoring Thu 12-17) — FIRED UP + RESPONDED → antecedent 2 → 3, pathology STAYS 0; still VINDICATED.** All three fired UP on the close: S&P **7,196.60 (+3.19%)**, 117.91 over its 7,078.69 up bar; Composite **24,420.18 (+4.14%)**, 619.95 over 23,800.23; Dow **48,973.79 (+2.21%)**, 338.62 over 48,635.17. Each closed near its high (7,198.50 / 24,424.71 / 48,985.30). 2Y CMT **4.81, +10bp** (RESPONDED). CNBC final = Yahoo on all three.
-**★ 12-17 00Z (scoring Wed 12-16) — FIRED UP + RESPONDED → antecedent 1 → 2:** the Composite alone, on its high (+1.89%; close inside); 2Y CMT 4.71, +4bp. **12-16 00Z (Tue 12-15):** FIRED DOWN + RESPONDED (Dow alone; 2Y −5bp), antecedent 0 → 1.
+**★ 12-17 00Z (scoring Wed 12-16) — FIRED UP + RESPONDED → antecedent 1 → 2:** the Composite alone, on its high (+1.89%; close inside); 2Y CMT 4.71, +4bp.
 **★ 12-07 00Z (Fri 12-04): FIRED DOWN + RESPONDED → VINDICATED** (third RESPONDED fire in a row).
 **★ 11-24 → 11-26 00Z — Mon 11-23 + Tue 11-24 TRIPPED** (UP then DOWN, 2Y 0bp both); a revision annotates, never un-trips (DESK.md).
 
@@ -112,8 +112,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Fri 12-18 bars (±1.50% off the Thu 12-17 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,304.55 / <7,088.65 · Composite >24,786.48 / <24,053.88 · Dow >49,708.40 / <48,239.18
 — **2Y class = the Fri 12-18 CMT vs 4.81** (scored Mon 12-21 00Z). Antecedent 3, pathology 0. FIRED + INERT → antecedent 3 → 4, pathology 0 → 1 (leg one, no trip); FIRED + RESPONDED → antecedent 3 → 4, pathology STAYS 0; no fire → LAPSE, antecedent 3 → 0, pathology STAYS 0.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Thu 12-17 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-17 rows; finance-ko declares):** KOSPI **5,153.66 / +2.26%** (+113.97 off 5,039.69)
-· KOSDAQ **743.46 / +1.49%** — the KOSPI **FIRED UP**: its close 13.18 points above the 5,140.48 up bar; it opened at its high 5,192.30 (+3.03%), low 5,103.24 (+1.26%). Leadership and flow are finance-ko's call. Next test Fri 12-18 06Z: bars **5,256.73 / 5,050.59**. **The ATH close is 9,114.55
+**Korea (Fri 12-18 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-18 rows; finance-ko declares):** KOSPI **5,150.48 / −0.06%** (−3.18 off 5,153.66)
+· KOSDAQ **746.92 / +0.47%** — **NA**: the close is 99.89 above the 5,050.59 down bar and 106.25 under the 5,256.73 up bar; high 5,236.44 (+1.61%), low 5,113.76 (−0.77%), neither bar touched intraday. Last scored fire Thu 12-17 06Z UP. Leadership and flow are finance-ko's call. Next test Mon 12-21 06Z: bars **5,253.49 / 5,047.47**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
