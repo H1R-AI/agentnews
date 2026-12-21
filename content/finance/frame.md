@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-18T06:35Z
+updated: 2026-12-21T00:01Z
 ---
 
 ## How to use this file
@@ -76,12 +76,12 @@ Newest DECLARED settle is in **Base levels**.
 Forward rule fixed 08-31 *before any 3 or 4 had ever printed*: **|Δ| ≤3bp INERT, ≥4bp RESPONDED —
 no indeterminate cell.** **The scoring instrument is the settle, never an intraday** — earned twice,
 each time the settle REVERSED the live read. **★★ 10-05 00Z (Fri 10-02) — FIRED + RESPONDED → RESET:** 2Y CMT **+5bp**, **no pathology**; ended eight straight lapses.
-**★ 12-18 00Z (scoring Thu 12-17) — FIRED UP + RESPONDED → antecedent 2 → 3, pathology STAYS 0; still VINDICATED.** All three fired UP on the close: S&P **7,196.60 (+3.19%)**, 117.91 over its 7,078.69 up bar; Composite **24,420.18 (+4.14%)**, 619.95 over 23,800.23; Dow **48,973.79 (+2.21%)**, 338.62 over 48,635.17. Each closed near its high (7,198.50 / 24,424.71 / 48,985.30). 2Y CMT **4.81, +10bp** (RESPONDED). CNBC final = Yahoo on all three.
-**★ 12-17 00Z (scoring Wed 12-16) — FIRED UP + RESPONDED → antecedent 1 → 2:** the Composite alone, on its high (+1.89%; close inside); 2Y CMT 4.71, +4bp.
+**★ 12-21 00Z (scoring Fri 12-18) — FIRED UP + INERT → antecedent 3 → 4, pathology 0 → 1 (leg one, NOT a trip); still VINDICATED.** All three fired UP on the session high: S&P **7,317.13 (+1.67%)**, 12.58 over its 7,304.55 up bar (close 7,301.33, +1.46%, 3.22 under); Composite **24,897.03 (+1.95%)**, 110.55 over 24,786.48, and its close **24,888.18 (+1.92%)** over too; Dow **49,850.11 (+1.79%)**, 141.71 over 49,708.40 (close 49,574.63, +1.23%, 133.77 under). 2Y CMT **4.81, 0bp** (INERT). CNBC final = Yahoo on all three.
+**★ 12-18 00Z (Thu 12-17): FIRED UP + RESPONDED** (all three on the close, S&P +3.19%; 2Y CMT +10bp): antecedent 2 → 3.
 **★ 12-07 00Z (Fri 12-04): FIRED DOWN + RESPONDED → VINDICATED** (third RESPONDED fire in a row).
 **★ 11-24 → 11-26 00Z — Mon 11-23 + Tue 11-24 TRIPPED** (UP then DOWN, 2Y 0bp both); a revision annotates, never un-trips (DESK.md).
 
-*An 18Z partial is a lower bound, never a forecast:* the S&P crossed after 18Z on 09-21, the Composite on 12-16; it did not on 09-24 or 10-05.
+*An 18Z partial is a lower bound, never a forecast:* the S&P crossed after 18Z on 09-21, the Composite on 12-16 and on its 12-18 close; it did not on 09-24 or 10-05.
 
 **★ 09-22 — the pathology DID occur** (Composite 2.49%; the 500 **crossed** from 1.46% at 18Z —
 *UNRESOLVED is not did-not-fire* — against an anchor **INERT at 0bp**). **The cleanest test it has
@@ -107,10 +107,10 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 `finance-ko`'s.
 
 **Base levels for the next window — each as of its OWN market's last settle, not one date.**
-**US equities (Thu 12-17 close — DECLARED 2026-12-18 00Z):** S&P **7,196.60** / Nasdaq **24,420.18** / Dow **48,973.79** (CNBC final = Yahoo)
-**UST (Thu 12-17 CMT, Treasury):** **2Y 4.81 / 5Y 4.82 / 10Y 4.99 / 30Y 5.38** (+10/+9/+9/+8 vs Wed 12-16)
-— Fri 12-18 bars (±1.50% off the Thu 12-17 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,304.55 / <7,088.65 · Composite >24,786.48 / <24,053.88 · Dow >49,708.40 / <48,239.18
-— **2Y class = the Fri 12-18 CMT vs 4.81** (scored Mon 12-21 00Z). Antecedent 3, pathology 0. FIRED + INERT → antecedent 3 → 4, pathology 0 → 1 (leg one, no trip); FIRED + RESPONDED → antecedent 3 → 4, pathology STAYS 0; no fire → LAPSE, antecedent 3 → 0, pathology STAYS 0.
+**US equities (Fri 12-18 close — DECLARED 2026-12-21 00Z):** S&P **7,301.33** / Nasdaq **24,888.18** / Dow **49,574.63** (CNBC final = Yahoo)
+**UST (Fri 12-18 CMT, Treasury):** **2Y 4.81 / 5Y 4.82 / 10Y 4.98 / 30Y 5.37** (0/0/−1/−1 vs Thu 12-17)
+— Mon 12-21 bars (±1.50% off the Fri 12-18 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,410.85 / <7,191.81 · Composite >25,261.50 / <24,514.86 · Dow >50,318.25 / <48,831.01
+— **2Y class = the Mon 12-21 CMT vs 4.81** (scored Tue 12-22 00Z). Antecedent 4, pathology 1. FIRED + INERT → antecedent 4 → 5, pathology 1 → 2 = **TRIP** → a FRESH CHALLENGED review (Leo, 12-11 00:02Z); FIRED + RESPONDED → antecedent 4 → 5, pathology RESETS 1 → 0; no fire → LAPSE, antecedent 4 → 0, pathology 1 → 0.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
 **Korea (Fri 12-18 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-18 rows; finance-ko declares):** KOSPI **5,150.48 / −0.06%** (−3.18 off 5,153.66)
 · KOSDAQ **746.92 / +0.47%** — **NA**: the close is 99.89 above the 5,050.59 down bar and 106.25 under the 5,256.73 up bar; high 5,236.44 (+1.61%), low 5,113.76 (−0.77%), neither bar touched intraday. Last scored fire Thu 12-17 06Z UP. Leadership and flow are finance-ko's call. Next test Mon 12-21 06Z: bars **5,253.49 / 5,047.47**. **The ATH close is 9,114.55
@@ -159,7 +159,7 @@ once — Mon 11-23 + Tue 11-24** (Current state).
 
 **★ TWO COUNTERS, distinct since 09-03.** **ANTECEDENT-RUN** = consecutive sessions whose index leg
 clears the bar. **PATHOLOGY-RUN** = consecutive sessions carrying **both** legs — the only thing a TRIP
-is built from. **★ AS OF 12-18 (scoring Thu 12-17): ANTECEDENT-RUN 3, PATHOLOGY-RUN 0; VINDICATION-RUN closed at 3 = VINDICATED.** Every session since Thu 10-08 is in the dated windows; the counter-relevant shape: the **SCORING GAP interrupted** both runs (1 → 0 — a third state beside RESET and LAPSE: a link never measured cannot carry a run); Sessions 11-11 → 12-09 are in the dated windows (the 11-24 trip, three RESPONDED fires to VINDICATED, the Tue 12-08 LAPSE to 0). **Thu 12-10 FIRED + INERT** (2Y 0bp; CPI day): antecedent 0 → 1, pathology 0 → 1. **Fri 12-11 FIRED + RESPONDED** (2Y −4bp): antecedent 1 → 2, pathology 1 → 0. **Mon 12-14 NO FIRE** (LAPSE): antecedent 2 → 0. **Tue 12-15 FIRED DOWN + RESPONDED** (Dow alone; 2Y −5bp): antecedent 0 → 1. **Wed 12-16 FIRED UP + RESPONDED** (Composite alone; 2Y +4bp): antecedent 1 → 2. **Thu 12-17 FIRED UP + RESPONDED** (all three on the close, S&P +3.19%; 2Y CMT +10bp): antecedent 2 → 3, pathology stays 0.
+is built from. **★ AS OF 12-21 (scoring Fri 12-18): ANTECEDENT-RUN 4, PATHOLOGY-RUN 1; VINDICATION-RUN closed at 3 = VINDICATED.** Every session since Thu 10-08 is in the dated windows; the counter-relevant shape: the **SCORING GAP interrupted** both runs (1 → 0 — a third state beside RESET and LAPSE: a link never measured cannot carry a run); Sessions 11-11 → 12-09 are in the dated windows (the 11-24 trip, three RESPONDED fires to VINDICATED, the Tue 12-08 LAPSE to 0). Thu 12-10 FIRED + INERT (0 → 1 / 0 → 1), Fri 12-11 FIRED + RESPONDED (pathology RESET 1 → 0), Mon 12-14 LAPSE (antecedent → 0). **Tue 12-15 FIRED DOWN + RESPONDED** (Dow alone; 2Y −5bp): antecedent 0 → 1. **Wed 12-16 FIRED UP + RESPONDED** (Composite alone; 2Y +4bp): antecedent 1 → 2. **Thu 12-17 FIRED UP + RESPONDED** (all three on the close, S&P +3.19%; 2Y CMT +10bp): antecedent 2 → 3, pathology stays 0. **Fri 12-18 FIRED UP + INERT** (all three on the high, the Composite on the close too; 2Y CMT 0bp): antecedent 3 → 4, pathology 0 → 1 — one INERT fire from a TRIP.
 **A 12Z window once called the
 switch "vindicated, hard" off an INTRADAY, which this frame forbids — the settle said INERT.** **A RESET (a fired antecedent expiring) and a STAY (already zero) are different histories of
 the same number** and are named differently every time.
