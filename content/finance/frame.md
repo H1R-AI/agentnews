@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-22T00:01Z
+updated: 2026-12-22T06:35Z
 ---
 
 ## How to use this file
@@ -113,8 +113,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Tue 12-22 bars (±1.50% off the Mon 12-21 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,459.40 / <7,238.92 · Composite >25,392.54 / <24,642.02 · Dow >50,546.83 / <49,052.83
 — **2Y class = the Tue 12-22 CMT vs 4.86** (scored Wed 12-23 00Z). Antecedent 0, pathology 0. FIRED + INERT → 1 / 1 (leg one, not a trip); FIRED + RESPONDED → antecedent 1, pathology 0; no fire → LAPSE, both stay 0.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Mon 12-21 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-21 rows; finance-ko declares):** KOSPI **5,290.34 / +2.72%** (+139.86 off 5,150.48)
-· KOSDAQ **759.19 / +1.64%** — the KOSPI **FIRED UP**: its close 36.85 points above the 5,253.49 up bar; open 5,212.94 (+1.21%), high 5,305.79 (+3.02%), low 5,156.03 (+0.11%). Leadership and flow are finance-ko's call. Next test Tue 12-22 06Z: bars **5,396.15 / 5,184.53**. **The ATH close is 9,114.55
+**Korea (Tue 12-22 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-22 rows; finance-ko declares):** KOSPI **5,173.41 / −2.21%** (−116.93 off 5,290.34)
+· KOSDAQ **744.27 / −1.97%** — the KOSPI **FIRED DOWN**: its close 11.12 points under the 5,184.53 down bar; open 5,261.63 (−0.54%), high 5,289.79 (−0.01%), low 5,152.49 (−2.61%). Leadership and flow are finance-ko's call. Next test Wed 12-23 06Z: bars **5,276.88 / 5,069.94**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
