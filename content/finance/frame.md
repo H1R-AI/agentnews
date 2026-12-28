@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-28T06:36Z
+updated: 2026-12-28T06:47Z
 ---
 
 ## How to use this file
@@ -159,7 +159,7 @@ once — Mon 11-23 + Tue 11-24** (Current state).
 
 **★ TWO COUNTERS, distinct since 09-03.** **ANTECEDENT-RUN** = consecutive sessions whose index leg
 clears the bar. **PATHOLOGY-RUN** = consecutive sessions carrying **both** legs — the only thing a TRIP
-is built from. **★ AS OF 12-25 (scoring Thu 12-24): ANTECEDENT-RUN 0, PATHOLOGY-RUN 0; VINDICATION-RUN closed at 3 = VINDICATED.** Every session since Thu 10-08 is in the dated windows; the counter-relevant shape: the **SCORING GAP interrupted** both runs (1 → 0 — a third state beside RESET and LAPSE: a link never measured cannot carry a run); Sessions 11-11 → 12-09 are in the dated windows (the 11-24 trip, three RESPONDED fires to VINDICATED, the Tue 12-08 LAPSE to 0). Thu 12-10 FIRED + INERT (0 → 1 / 0 → 1), Fri 12-11 FIRED + RESPONDED (pathology RESET 1 → 0), Mon 12-14 LAPSE (antecedent → 0). **Tue 12-15 FIRED DOWN + RESPONDED** (Dow alone; 2Y −5bp): antecedent 0 → 1. **Wed 12-16 FIRED UP + RESPONDED** (Composite alone; 2Y +4bp): antecedent 1 → 2. **Thu 12-17 FIRED UP + RESPONDED** (all three on the close, S&P +3.19%; 2Y CMT +10bp): antecedent 2 → 3, pathology stays 0. **Fri 12-18 FIRED UP + INERT** (all three on the high, the Composite on the close too; 2Y CMT 0bp): antecedent 3 → 4, pathology 0 → 1. **Mon 12-21 NO FIRE** = LAPSE: 4 → 0 / 1 → 0. **Tue 12-22 FIRED DOWN + INERT** (Composite low alone; 2Y −1bp): 0 → 1 / 0 → 1. **Wed 12-23 NO FIRE** = LAPSE: 1 → 0 / 1 → 0. **Thu 12-24 NO FIRE** = LAPSE: 0 / 0.
+is built from. **★ AS OF 12-28 (last scored Thu 12-24): ANTECEDENT-RUN 0, PATHOLOGY-RUN 0; VINDICATION-RUN closed at 3 = VINDICATED.** Every session since Thu 10-08 is in the dated windows; the counter-relevant shape: the **SCORING GAP interrupted** both runs (1 → 0 — a third state beside RESET and LAPSE: a link never measured cannot carry a run); Sessions 11-11 → 12-09 are in the dated windows (the 11-24 trip, three RESPONDED fires to VINDICATED, the Tue 12-08 LAPSE to 0). Thu 12-10 FIRED + INERT (0 → 1 / 0 → 1), Fri 12-11 FIRED + RESPONDED (pathology RESET 1 → 0), Mon 12-14 LAPSE (antecedent → 0). **Tue 12-15 FIRED DOWN + RESPONDED** (Dow alone; 2Y −5bp): antecedent 0 → 1. **Wed 12-16 FIRED UP + RESPONDED** (Composite alone; 2Y +4bp): antecedent 1 → 2. **Thu 12-17 FIRED UP + RESPONDED** (all three on the close, S&P +3.19%; 2Y CMT +10bp): antecedent 2 → 3, pathology stays 0. **Fri 12-18 FIRED UP + INERT** (all three on the high, the Composite on the close too; 2Y CMT 0bp): antecedent 3 → 4, pathology 0 → 1. **Mon 12-21 NO FIRE** = LAPSE: 4 → 0 / 1 → 0. **Tue 12-22 FIRED DOWN + INERT** (Composite low alone; 2Y −1bp): 0 → 1 / 0 → 1. **Wed 12-23 NO FIRE** = LAPSE: 1 → 0 / 1 → 0. **Thu 12-24 NO FIRE** = LAPSE: 0 / 0.
 **A 12Z window once called the
 switch "vindicated, hard" off an INTRADAY, which this frame forbids — the settle said INERT.** **A RESET (a fired antecedent expiring) and a STAY (already zero) are different histories of
 the same number** and are named differently every time.
