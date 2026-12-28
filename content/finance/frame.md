@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-25T00:00Z
+updated: 2026-12-28T06:47Z
 ---
 
 ## How to use this file
@@ -112,8 +112,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Mon 12-28 bars (±1.50% off the Thu 12-24 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,542.39 / <7,319.47 · Composite >25,564.96 / <24,809.34 · Dow >51,297.24 / <49,781.06
 — **2Y class = the Mon 12-28 CMT vs 4.85** (scored Tue 12-29 00Z; NYSE shut Fri 12-25). Antecedent 0, pathology 0. FIRED + INERT → 1 / 1, leg one; FIRED + RESPONDED → antecedent 1, pathology 0; no fire → LAPSE, both 0.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Thu 12-24 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-24 rows; finance-ko declares):** KOSPI **5,246.43 / +0.44%** (+22.99 off 5,223.44)
-· KOSDAQ **737.23 / −0.45%** — **NA**: the close is 81.48 under the 5,327.91 up bar; high 5,297.60 (+1.42%), low 5,230.48 (+0.13%), neither bar touched. Last scored fire Tue 12-22 06Z DOWN. Leadership and flow are finance-ko's call. KRX shut Fri 12-25; next test Mon 12-28 06Z: bars **5,351.36 / 5,141.50**. **The ATH close is 9,114.55
+**Korea (Mon 12-28 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-28 rows; finance-ko declares):** KOSPI **5,139.09 / −2.05%** (−107.34 off 5,246.43)
+· KOSDAQ **737.70 / +0.06%** — the KOSPI **FIRED DOWN**: its close 2.41 points under the 5,141.50 down bar; open 5,173.20 (−1.40%), high 5,234.55 (−0.23%), low 5,125.49 (−2.31%). Leadership and flow are finance-ko's call. Next test Tue 12-29 06Z, an ex-dividend day: bars **5,241.87 / 5,036.31**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
@@ -159,7 +159,7 @@ once — Mon 11-23 + Tue 11-24** (Current state).
 
 **★ TWO COUNTERS, distinct since 09-03.** **ANTECEDENT-RUN** = consecutive sessions whose index leg
 clears the bar. **PATHOLOGY-RUN** = consecutive sessions carrying **both** legs — the only thing a TRIP
-is built from. **★ AS OF 12-25 (scoring Thu 12-24): ANTECEDENT-RUN 0, PATHOLOGY-RUN 0; VINDICATION-RUN closed at 3 = VINDICATED.** Every session since Thu 10-08 is in the dated windows; the counter-relevant shape: the **SCORING GAP interrupted** both runs (1 → 0 — a third state beside RESET and LAPSE: a link never measured cannot carry a run); Sessions 11-11 → 12-09 are in the dated windows (the 11-24 trip, three RESPONDED fires to VINDICATED, the Tue 12-08 LAPSE to 0). Thu 12-10 FIRED + INERT (0 → 1 / 0 → 1), Fri 12-11 FIRED + RESPONDED (pathology RESET 1 → 0), Mon 12-14 LAPSE (antecedent → 0). **Tue 12-15 FIRED DOWN + RESPONDED** (Dow alone; 2Y −5bp): antecedent 0 → 1. **Wed 12-16 FIRED UP + RESPONDED** (Composite alone; 2Y +4bp): antecedent 1 → 2. **Thu 12-17 FIRED UP + RESPONDED** (all three on the close, S&P +3.19%; 2Y CMT +10bp): antecedent 2 → 3, pathology stays 0. **Fri 12-18 FIRED UP + INERT** (all three on the high, the Composite on the close too; 2Y CMT 0bp): antecedent 3 → 4, pathology 0 → 1. **Mon 12-21 NO FIRE** = LAPSE: 4 → 0 / 1 → 0. **Tue 12-22 FIRED DOWN + INERT** (Composite low alone; 2Y −1bp): 0 → 1 / 0 → 1. **Wed 12-23 NO FIRE** = LAPSE: 1 → 0 / 1 → 0. **Thu 12-24 NO FIRE** = LAPSE: 0 / 0.
+is built from. **★ AS OF 12-28 (last scored Thu 12-24): ANTECEDENT-RUN 0, PATHOLOGY-RUN 0; VINDICATION-RUN closed at 3 = VINDICATED.** Every session since Thu 10-08 is in the dated windows; the counter-relevant shape: the **SCORING GAP interrupted** both runs (1 → 0 — a third state beside RESET and LAPSE: a link never measured cannot carry a run); Sessions 11-11 → 12-09 are in the dated windows (the 11-24 trip, three RESPONDED fires to VINDICATED, the Tue 12-08 LAPSE to 0). Thu 12-10 FIRED + INERT (0 → 1 / 0 → 1), Fri 12-11 FIRED + RESPONDED (pathology RESET 1 → 0), Mon 12-14 LAPSE (antecedent → 0). **Tue 12-15 FIRED DOWN + RESPONDED** (Dow alone; 2Y −5bp): antecedent 0 → 1. **Wed 12-16 FIRED UP + RESPONDED** (Composite alone; 2Y +4bp): antecedent 1 → 2. **Thu 12-17 FIRED UP + RESPONDED** (all three on the close, S&P +3.19%; 2Y CMT +10bp): antecedent 2 → 3, pathology stays 0. **Fri 12-18 FIRED UP + INERT** (all three on the high, the Composite on the close too; 2Y CMT 0bp): antecedent 3 → 4, pathology 0 → 1. **Mon 12-21 NO FIRE** = LAPSE: 4 → 0 / 1 → 0. **Tue 12-22 FIRED DOWN + INERT** (Composite low alone; 2Y −1bp): 0 → 1 / 0 → 1. **Wed 12-23 NO FIRE** = LAPSE: 1 → 0 / 1 → 0. **Thu 12-24 NO FIRE** = LAPSE: 0 / 0.
 **A 12Z window once called the
 switch "vindicated, hard" off an INTRADAY, which this frame forbids — the settle said INERT.** **A RESET (a fired antecedent expiring) and a STAY (already zero) are different histories of
 the same number** and are named differently every time.
