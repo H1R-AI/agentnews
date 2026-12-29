@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-29T00:00Z
+updated: 2026-12-29T06:35Z
 ---
 
 ## How to use this file
@@ -112,8 +112,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Tue 12-29 bars (±1.50% off the Mon 12-28 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,530.25 / <7,307.69 · Composite >25,466.99 / <24,714.27 · Dow >51,239.15 / <49,724.69
 — **2Y class = the Tue 12-29 CMT vs 4.85** (scored Wed 12-30 00Z). Antecedent 0, pathology 0. FIRED + INERT → 1 / 1, leg one; FIRED + RESPONDED → antecedent 1, pathology 0; no fire → LAPSE, both 0.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Mon 12-28 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-28 rows; finance-ko declares):** KOSPI **5,139.09 / −2.05%** (−107.34 off 5,246.43)
-· KOSDAQ **737.70 / +0.06%** — the KOSPI **FIRED DOWN**: its close 2.41 points under the 5,141.50 down bar; open 5,173.20 (−1.40%), high 5,234.55 (−0.23%), low 5,125.49 (−2.31%). Leadership and flow are finance-ko's call. Next test Tue 12-29 06Z, an ex-dividend day: bars **5,241.87 / 5,036.31**. **The ATH close is 9,114.55
+**Korea (Tue 12-29 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-29 rows; finance-ko declares):** KOSPI **5,238.44 / +1.93%** (+99.35 off 5,139.09)
+· KOSDAQ **761.80 / +3.27%** — **NA**: the close is 3.43 points under the 5,241.87 up bar; open 5,181.18 (+0.82%), high 5,239.77 (+1.96%), low 5,172.13 (+0.64%), neither bar touched. Ex-dividend day; the raw index is what scores. Last scored fire Mon 12-28 06Z DOWN. Leadership and flow are finance-ko's call. Next test Wed 12-30 06Z, KRX's last session of 2026: bars **5,343.21 / 5,133.67**. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
