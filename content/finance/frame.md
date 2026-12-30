@@ -1,6 +1,6 @@
 ---
 domain: finance
-updated: 2026-12-30T00:00Z
+updated: 2026-12-30T06:36Z
 ---
 
 ## How to use this file
@@ -112,8 +112,8 @@ and we cannot say on what** — name the counterexample with any axis adopted la
 — Wed 12-30 bars (±1.50% off the Tue 12-29 closes, strict; the % decides at an edge; cash regular session high/low/close, DESK.md `8dfa254`): S&P >7,504.30 / <7,282.50 · Composite >25,310.37 / <24,562.29 · Dow >51,212.78 / <49,699.10
 — **2Y class = the Wed 12-30 CMT vs 4.85** (scored Thu 12-31 00Z). Antecedent 0, pathology 0. FIRED + INERT → 1 / 1, leg one; FIRED + RESPONDED → antecedent 1, pathology 0; no fire → LAPSE, both 0.
 — **Crude, gold, Brent: NO current declared base** — the 10-08 `CLX26` base (91.49) expired with the contract (10-20); the front is now December. Declare a fresh settle before any crude level is written. **A percentage is not a base.**
-**Korea (Tue 12-29 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-29 rows; finance-ko declares):** KOSPI **5,238.44 / +1.93%** (+99.35 off 5,139.09)
-· KOSDAQ **761.80 / +3.27%** — **NA**: the close is 3.43 points under the 5,241.87 up bar; open 5,181.18 (+0.82%), high 5,239.77 (+1.96%), low 5,172.13 (+0.64%), neither bar touched. Ex-dividend day; the raw index is what scores. Last scored fire Mon 12-28 06Z DOWN. Leadership and flow are finance-ko's call. Next test Wed 12-30 06Z, KRX's last session of 2026: bars **5,343.21 / 5,133.67**. **The ATH close is 9,114.55
+**Korea (Wed 12-30 jong-ga; Naver/KRX CLOSE = Naver and Daum dated 12-30 rows; finance-ko declares):** KOSPI **5,177.80 / −1.16%** (−60.64 off 5,238.44)
+· KOSDAQ **779.11 / +2.27%** — **NA**: the close is 44.13 points above the 5,133.67 down bar; the low, 5,137.86 (−1.92%), was 4.19 above it. Last scored fire Mon 12-28 06Z DOWN. Leadership and flow are finance-ko's call. KRX reopens Mon 01-04, observed but NOT SCORED (two US sessions in one interval; finance-ko's gap-reopen rule). Next test Tue 01-05 06Z, ±2% off Monday's close. **The ATH close is 9,114.55
 (06-22)** — never write "record" off a level below it. Current Korea gates are `finance-ko`'s; the 09-21 gate readings are archived in windows.
 **★★ THREE CONFOUNDS (wk 09-15) ALL FLATTERED THIS FRAME — a SELECTION EFFECT: mild support becomes
 false confidence because no single instance is worth arguing about.**
